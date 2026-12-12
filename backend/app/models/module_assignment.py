@@ -18,6 +18,7 @@ class ModuleAssignment(Base):
             "module_id",
             unique=True,
             postgresql_where=text("status IN ('ASSIGNED', 'IN_PROGRESS') AND cancelled_at IS NULL"),
+            sqlite_where=text("status IN ('ASSIGNED', 'IN_PROGRESS') AND cancelled_at IS NULL"),
         ),
     )
 
