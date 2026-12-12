@@ -1,0 +1,531 @@
+# Project: Nurche – Teacher Training Management System
+
+## 1. Your Role
+
+Act as a Senior Software Architect, Full-Stack Developer, Database Engineer, UI/UX Designer, and QA Engineer.
+
+Your responsibility is to design and develop a complete, functional, maintainable, and scalable web application based on the following business requirements.
+
+Do not just generate sample code or a UI prototype. Build a working application with a persistent database, authentication, role-based authorization, functional workflows, proper error handling, and a professional user interface.
+
+You are encouraged to use AI coding tools throughout development, but you must understand and validate the code you generate.
+
+## 2. Business Context
+
+Nurche wants to manage and monitor the training process of teachers before they start conducting live classes.
+
+The application should allow administrators to create training modules, assign them to teachers, and monitor their progress.
+
+Teachers should be able to access their assigned training modules, complete them, and submit completion notes.
+
+The system should provide administrators with clear visibility into individual teacher progress and overall training completion.
+
+## 3. User Roles
+
+Implement two distinct roles.
+
+### A. Admin
+
+Administrators should have access to:
+
+1. Admin Dashboard
+   - Total registered teachers.
+   - Total training modules.
+   - Total module assignments.
+   - Completed assignments.
+   - Pending assignments.
+   - Overall training completion percentage.
+   - Recent teacher activities.
+
+2. Teacher Management
+   - View all registered teachers.
+   - View individual teacher profiles.
+   - View their assigned training modules.
+   - View completed and pending modules.
+   - View completion notes.
+   - Monitor individual training progress.
+
+3. Training Module Management
+   - Create new training modules.
+   - Edit existing modules.
+   - Delete modules, with appropriate safeguards.
+   - View all available modules.
+   - Define module title, description, learning objectives, content, estimated duration, and difficulty level.
+   - Organize modules into categories.
+
+4. Module Assignment
+   - Assign one or multiple modules to individual teachers.
+   - Assign modules to multiple teachers.
+   - Set assignment deadlines.
+   - View assignment status.
+   - Prevent duplicate active assignments.
+   - Reassign modules when appropriate.
+
+5. Progress Monitoring
+   - View teacher-wise progress.
+   - View module-wise completion statistics.
+   - Identify teachers with pending or overdue training.
+   - Access completion notes submitted by teachers.
+   - Filter progress by teacher, module, and status.
+
+### B. Teacher
+
+Teachers should have access to:
+
+1. Teacher Dashboard
+   - Total assigned modules.
+   - Completed modules.
+   - Pending modules.
+   - Overdue modules.
+   - Overall completion percentage.
+   - Upcoming deadlines.
+
+2. My Training Modules
+   - View all assigned modules.
+   - View module descriptions and learning objectives.
+   - Access training content.
+   - View estimated completion time.
+   - See assignment deadlines.
+   - Identify completed, pending, and overdue modules.
+
+3. Module Completion
+   - Open an assigned training module.
+   - Read its training content.
+   - Mark the module as completed.
+   - Submit mandatory completion notes describing what they learned.
+   - View their previously submitted notes.
+   - Prevent unauthorized completion of unassigned modules.
+
+4. Profile
+   - View personal details.
+   - View training history.
+   - Track overall training progress.
+
+## 4. Technology Stack
+
+Use the following recommended architecture unless you identify a strong technical reason to change it.
+
+Frontend:
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- React Router
+- TanStack Query
+- React Hook Form
+- Zod
+
+Backend:
+- Python
+- FastAPI
+- SQLAlchemy 2.0
+- Pydantic
+- Alembic for database migrations
+- JWT-based authentication
+
+Database:
+- PostgreSQL
+
+Additional:
+- Docker and Docker Compose
+- REST API architecture
+- Environment-based configuration
+- Git for version control
+
+Use a clean separation between frontend, backend, database, and business logic.
+
+## 5. System Architecture
+
+Follow a modular monolithic architecture initially.
+
+Avoid unnecessary microservices. The application should be easy to maintain and capable of scaling as Nurche's user base increases.
+
+Backend modules should include:
+
+- Authentication
+- Users
+- Teachers
+- Training Modules
+- Assignments
+- Completion Records
+- Progress Analytics
+
+Follow a layered architecture:
+
+API Routes → Dependencies → Services → Repositories → Database Models
+
+Responsibilities:
+
+- Routes: Handle HTTP requests and responses.
+- Dependencies: Authentication, authorization, and dependency injection.
+- Services: Implement business logic.
+- Repositories: Handle database operations.
+- Models: Define database entities and relationships.
+- Schemas: Validate requests and responses.
+
+Keep business logic out of API route handlers.
+
+## 6. Database Design
+
+Design a normalized relational database.
+
+At minimum, implement the following entities:
+
+### Users
+- id
+- full_name
+- email
+- hashed_password
+- role (ADMIN / TEACHER)
+- is_active
+- created_at
+- updated_at
+
+### Teacher Profiles
+- id
+- user_id
+- phone_number
+- department
+- joining_date
+
+### Training Modules
+- id
+- title
+- description
+- learning_objectives
+- content
+- category
+- difficulty_level
+- estimated_duration
+- created_by
+- created_at
+- updated_at
+
+### Module Assignments
+- id
+- teacher_id
+- module_id
+- assigned_by
+- assigned_at
+- due_date
+- status (ASSIGNED / IN_PROGRESS / COMPLETED)
+- started_at
+- completed_at
+
+### Completion Records
+- id
+- assignment_id
+- teacher_id
+- completion_notes
+- submitted_at
+
+Define:
+- Primary keys and foreign keys.
+- Appropriate indexes.
+- Unique constraints.
+- Database relationships.
+- Cascading behavior where appropriate.
+- Timestamps.
+
+A teacher should not have duplicate active assignments for the same module.
+
+Completion records should preserve submission history rather than silently overwriting previous records.
+
+## 7. Authentication and Authorization
+
+Implement secure authentication.
+
+Requirements:
+- Login and logout.
+- Password hashing using bcrypt or Argon2.
+- JWT access tokens.
+- Proper token expiration.
+- Protected routes.
+- Role-based access control.
+- Admin-only endpoints.
+- Teacher-specific data access.
+
+Important security rules:
+
+- Teachers must only access their own assignments and progress.
+- Teachers cannot create, edit, or delete training modules.
+- Teachers cannot assign modules.
+- Teachers cannot mark another teacher's assignment as completed.
+- Admins can monitor all teachers.
+- Never trust user IDs supplied by the frontend for authorization.
+- Enforce permissions on the backend, not just through frontend navigation.
+
+Provide a development seed script to create an initial admin account.
+
+## 8. Core Business Workflows
+
+Implement these workflows end-to-end.
+
+### Workflow 1: Admin creates a training module
+
+Admin logs in → Opens Training Modules → Creates a module → Adds description, content, objectives, and duration → Saves module → Module becomes available for assignment.
+
+### Workflow 2: Admin assigns training
+
+Admin opens Teachers → Selects a teacher → Selects one or more modules → Sets deadlines → Confirms assignment → Assignments are saved in the database.
+
+### Workflow 3: Teacher completes training
+
+Teacher logs in → Opens Dashboard → Views assigned modules → Opens a module → Reads training content → Marks it completed → Enters completion notes → Submits → Assignment status changes to COMPLETED.
+
+Ensure completion and note submission are handled atomically in a database transaction.
+
+### Workflow 4: Admin monitors progress
+
+Admin logs in → Opens Progress Dashboard → Selects a teacher → Views assigned modules → Checks completed and pending modules → Reads completion notes → Identifies overdue assignments.
+
+All progress information must come from actual database records.
+
+## 9. API Design
+
+Create RESTful APIs with proper HTTP methods and status codes.
+
+Suggested endpoints:
+
+Authentication:
+- POST /api/v1/auth/login
+- POST /api/v1/auth/logout
+- GET /api/v1/auth/me
+
+Teachers:
+- GET /api/v1/teachers
+- GET /api/v1/teachers/{teacher_id}
+- POST /api/v1/teachers
+- PATCH /api/v1/teachers/{teacher_id}
+
+Training Modules:
+- POST /api/v1/modules
+- GET /api/v1/modules
+- GET /api/v1/modules/{module_id}
+- PATCH /api/v1/modules/{module_id}
+- DELETE /api/v1/modules/{module_id}
+
+Assignments:
+- POST /api/v1/assignments
+- GET /api/v1/assignments
+- GET /api/v1/assignments/{assignment_id}
+- PATCH /api/v1/assignments/{assignment_id}
+
+Teacher Training:
+- GET /api/v1/teacher/my-assignments
+- GET /api/v1/teacher/my-progress
+- POST /api/v1/assignments/{assignment_id}/start
+- POST /api/v1/assignments/{assignment_id}/complete
+
+Analytics:
+- GET /api/v1/admin/dashboard
+- GET /api/v1/admin/progress
+- GET /api/v1/admin/teachers/{teacher_id}/progress
+
+You may modify endpoint names if a better RESTful design is appropriate.
+
+Include pagination, filtering, sorting, request validation, and consistent error responses.
+
+## 10. UI/UX Requirements
+
+Build a professional SaaS-style dashboard.
+
+Design principles:
+- Clean and modern interface.
+- Minimal visual clutter.
+- Consistent typography and spacing.
+- Responsive design.
+- Accessible components.
+- Clear navigation.
+- Useful loading, empty, success, and error states.
+
+Admin interface:
+- Sidebar navigation.
+- Dashboard analytics cards.
+- Teacher management table.
+- Training module management.
+- Assignment interface.
+- Progress tracking dashboard.
+- Teacher detail page with progress breakdown.
+
+Teacher interface:
+- Personalized dashboard.
+- Training module cards.
+- Progress indicators.
+- Deadline indicators.
+- Module details page.
+- Completion notes form.
+- Training history.
+
+Use charts only where they provide useful information.
+
+Avoid creating buttons that do nothing. Every visible interactive element must have a working action.
+
+## 11. Error Handling and Edge Cases
+
+Handle the following:
+
+- Invalid login credentials.
+- Expired JWT tokens.
+- Unauthorized access.
+- Missing training modules.
+- Duplicate assignments.
+- Deleted or inactive teachers.
+- Invalid deadlines.
+- Attempting to complete an unassigned module.
+- Attempting to complete an already completed assignment.
+- Empty completion notes.
+- Database connection failures.
+- Network failures.
+- Invalid form inputs.
+
+Provide meaningful error messages.
+
+## 12. Testing Requirements
+
+Write tests for critical business logic.
+
+Backend:
+- Authentication tests.
+- Role-based authorization tests.
+- Module CRUD tests.
+- Assignment creation tests.
+- Duplicate assignment validation.
+- Completion workflow tests.
+- Teacher data isolation tests.
+- Progress calculation tests.
+
+Frontend:
+- Login flow.
+- Admin module creation.
+- Module assignment.
+- Teacher module completion.
+- Progress display.
+
+Test the complete business workflows, not just individual API endpoints.
+
+## 13. Scalability and Maintainability
+
+Design the system so future functionality can be introduced without major architectural changes.
+
+Consider:
+
+- Database indexing.
+- Pagination.
+- Efficient SQL queries.
+- Database connection pooling.
+- Background tasks for reminders and notifications.
+- Audit logging for important administrative actions.
+- Structured logging.
+- Centralized configuration.
+- API versioning.
+- Docker-based deployment.
+- Future integration with email notifications and learning management systems.
+
+Do not implement complex infrastructure unless necessary for the MVP.
+
+## 14. Development Strategy
+
+Follow these phases in order:
+
+Phase 1: Requirements analysis
+- Identify functional and non-functional requirements.
+- Identify edge cases.
+- Define user journeys.
+- Document architectural decisions.
+
+Phase 2: Architecture and database
+- Design architecture.
+- Create database ER diagram.
+- Define database relationships.
+- Design API contracts.
+- Define authorization rules.
+
+Phase 3: Backend development
+- Set up FastAPI.
+- Configure PostgreSQL and SQLAlchemy.
+- Implement models and migrations.
+- Implement authentication.
+- Implement all business modules.
+- Implement API validation and error handling.
+
+Phase 4: Frontend development
+- Set up React and TypeScript.
+- Implement authentication.
+- Build admin dashboard.
+- Build teacher dashboard.
+- Integrate APIs.
+- Implement all user workflows.
+
+Phase 5: Testing and validation
+- Test all workflows.
+- Fix bugs.
+- Validate permissions.
+- Check responsive layouts.
+- Verify database persistence.
+
+Phase 6: Finalization
+- Add Docker Compose.
+- Create seed data.
+- Write README.
+- Document setup instructions.
+- Prepare a demonstration script.
+
+## 15. Deliverables
+
+The final project must contain:
+
+1. Complete working source code.
+2. Frontend application.
+3. Backend application.
+4. PostgreSQL database integration.
+5. Database migrations.
+6. Authentication and authorization.
+7. Functional admin and teacher dashboards.
+8. Complete module assignment and completion workflows.
+9. Automated tests.
+10. Docker Compose configuration.
+11. .env.example file.
+12. README with installation and execution instructions.
+13. Demo admin and teacher credentials for local testing.
+14. API documentation through FastAPI Swagger.
+15. A short demonstration explaining how AI tools were used throughout development.
+
+## 16. Important Development Rules
+
+- Do not generate the entire application in one unstructured response.
+- First provide the architecture, database ER diagram, project structure, and implementation plan.
+- Then implement the application phase by phase.
+- Create actual project files rather than only displaying code snippets.
+- After implementing each phase, verify that the code works before proceeding.
+- Do not leave placeholder functions or non-functional buttons.
+- Do not use mock data for core workflows.
+- Persist all business information in PostgreSQL.
+- Use realistic seed data for demonstration.
+- Maintain consistent naming conventions.
+- Avoid unnecessary abstractions and overengineering.
+- Prioritize working functionality over decorative UI.
+- If you make architectural decisions, briefly explain the reasoning.
+- If you encounter an error, debug and fix it rather than working around it with incomplete code.
+
+## 17. Definition of Done
+
+The project is complete only when the following demonstration can be performed successfully:
+
+1. Admin logs in.
+2. Admin creates at least three training modules.
+3. Admin creates or accesses at least two teacher accounts.
+4. Admin assigns different modules to both teachers.
+5. Admin sets assignment deadlines.
+6. Teacher 1 logs in and sees only their assigned modules.
+7. Teacher 1 opens a module and reads its content.
+8. Teacher 1 completes the module and submits completion notes.
+9. The completion status is persisted in PostgreSQL.
+10. Teacher 2 cannot access Teacher 1's private training records.
+11. Admin logs in and sees updated progress.
+12. Admin opens Teacher 1's profile and views completion notes.
+13. Dashboard statistics reflect actual database data.
+14. Restarting the application does not erase existing information.
+
+Start by presenting the proposed architecture, database ER diagram, project folder structure, and phased implementation plan. Then proceed with implementation.
