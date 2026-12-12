@@ -1,0 +1,155 @@
+backend/app/schemas/teacher.py
+  s_dd98296692a956::t_7dca7c621eb464 1-43
+backend/app/schemas/profile.py
+  s_dd98296692a956::t_7dca7c621eb464 1-10
+backend/requirements.txt
+  s_dd98296692a956::t_7dca7c621eb464 3-4
+backend/app/repositories/user_repository.py
+  s_dd98296692a956::t_7dca7c621eb464 1-47
+backend/app/main.py
+  s_dd98296692a956::t_7dca7c621eb464 2-3,5,7,9,13-23
+backend/app/core/config.py
+  s_dd98296692a956::t_7dca7c621eb464 3,11
+  s_dd98296692a956::t_37a3ebae3dcda4 1-2,10
+backend/app/core/security.py
+  s_dd98296692a956::t_7dca7c621eb464 1-4,7-8,10,15-39
+backend/app/services/teacher_service.py
+  s_dd98296692a956::t_7dca7c621eb464 1-110
+backend/app/api/v1/teachers.py
+  s_dd98296692a956::t_7dca7c621eb464 1-2,4-89
+  s_dd98296692a956::t_37a3ebae3dcda4 3
+backend/app/core/errors.py
+  s_dd98296692a956::t_7dca7c621eb464 1-27
+backend/app/schemas/auth.py
+  s_dd98296692a956::t_7dca7c621eb464 1-23
+backend/app/api/v1/auth.py
+  s_dd98296692a956::t_7dca7c621eb464 1-41
+backend/app/services/auth_service.py
+  s_dd98296692a956::t_7dca7c621eb464 1-18
+backend/app/api/dependencies.py
+  s_dd98296692a956::t_7dca7c621eb464 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "ec51c48c9cf4e2adef2d24bb80f2d42f45eeee70",
+  "branch": "feat/phase-3-auth-teacher-management",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:dbdb849d5de8bb6ce134904cf0348bf2af18605a410c7bb19e73a869a18d3ad1",
+      "total_additions": 510,
+      "total_deletions": 2,
+      "accepted_lines": 540,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:dbdb849d5de8bb6ce134904cf0348bf2af18605a410c7bb19e73a869a18d3ad1",
+      "stats": {
+        "total_additions": 510,
+        "total_deletions": 2,
+        "accepted_lines": 540,
+        "overriden_lines": 0,
+        "files": {
+          "backend/app/api/dependencies.py": {
+            "total_additions": 45,
+            "total_deletions": 0,
+            "accepted_lines": 45,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/auth.py": {
+            "total_additions": 41,
+            "total_deletions": 0,
+            "accepted_lines": 41,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/teachers.py": {
+            "total_additions": 90,
+            "total_deletions": 1,
+            "accepted_lines": 89,
+            "overriden_lines": 0
+          },
+          "backend/app/core/config.py": {
+            "total_additions": 6,
+            "total_deletions": 1,
+            "accepted_lines": 16,
+            "overriden_lines": 0
+          },
+          "backend/app/core/errors.py": {
+            "total_additions": 27,
+            "total_deletions": 0,
+            "accepted_lines": 27,
+            "overriden_lines": 0
+          },
+          "backend/app/core/security.py": {
+            "total_additions": 32,
+            "total_deletions": 0,
+            "accepted_lines": 39,
+            "overriden_lines": 0
+          },
+          "backend/app/main.py": {
+            "total_additions": 16,
+            "total_deletions": 0,
+            "accepted_lines": 23,
+            "overriden_lines": 0
+          },
+          "backend/app/repositories/user_repository.py": {
+            "total_additions": 47,
+            "total_deletions": 0,
+            "accepted_lines": 47,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/auth.py": {
+            "total_additions": 23,
+            "total_deletions": 0,
+            "accepted_lines": 23,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/profile.py": {
+            "total_additions": 10,
+            "total_deletions": 0,
+            "accepted_lines": 10,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/teacher.py": {
+            "total_additions": 43,
+            "total_deletions": 0,
+            "accepted_lines": 43,
+            "overriden_lines": 0
+          },
+          "backend/app/services/auth_service.py": {
+            "total_additions": 18,
+            "total_deletions": 0,
+            "accepted_lines": 18,
+            "overriden_lines": 0
+          },
+          "backend/app/services/teacher_service.py": {
+            "total_additions": 110,
+            "total_deletions": 0,
+            "accepted_lines": 110,
+            "overriden_lines": 0
+          },
+          "backend/requirements.txt": {
+            "total_additions": 2,
+            "total_deletions": 0,
+            "accepted_lines": 9,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
