@@ -1,0 +1,207 @@
+backend/requirements.txt
+  s_dd98296692a956::t_4af2970d6a7d5a 1-7
+backend/alembic/script.py.mako
+  s_dd98296692a956::t_4af2970d6a7d5a 1-24
+backend/app/models/__init__.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-17
+backend/app/models/module_assignment.py
+  s_dd98296692a956::t_60ae60c3b444fc 4
+  s_dd98296692a956::t_823d8a51ce4107 20
+  s_dd98296692a956::t_4af2970d6a7d5a 1-3,5-19,21-42
+backend/alembic/env.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-46
+backend/app/db/base.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-5
+backend/app/db/session.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-7
+backend/app/models/training_module.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-33
+backend/app/models/user.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-15,17-32
+  s_dd98296692a956::t_60ae60c3b444fc 16
+backend/app/core/config.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-11
+backend/alembic/versions/0001_initial_schema.py
+  s_dd98296692a956::t_823d8a51ce4107 97
+  s_dd98296692a956::t_0dd11dbc7d9c8a 10,17-21
+  s_dd98296692a956::t_60ae60c3b444fc 59
+  s_dd98296692a956::t_4af2970d6a7d5a 1-9,11-16,22-58,60-96,98-124
+backend/app/core/security.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-7
+.gitignore
+  s_dd98296692a956::t_c661258fac796d 1-4
+backend/app/api/v1/health.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-17
+backend/app/main.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-7
+backend/app/models/teacher_profile.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-21
+backend/alembic.ini
+  s_dd98296692a956::t_4af2970d6a7d5a 1-38
+backend/app/models/enums.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-18
+backend/scripts/seed_admin.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-38
+backend/app/models/completion_record.py
+  s_dd98296692a956::t_4af2970d6a7d5a 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "f51e26ff8573a20124773d6d8344cea6077fd070",
+  "branch": "feat/phase-2-backend-foundation",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:a12a9ad55db860902953741c3433fed69e49d04f4532c99072bb8a22021cd2af",
+      "total_additions": 531,
+      "total_deletions": 12,
+      "accepted_lines": 519,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:a12a9ad55db860902953741c3433fed69e49d04f4532c99072bb8a22021cd2af",
+      "stats": {
+        "total_additions": 531,
+        "total_deletions": 12,
+        "accepted_lines": 519,
+        "overriden_lines": 0,
+        "files": {
+          ".gitignore": {
+            "total_additions": 4,
+            "total_deletions": 0,
+            "accepted_lines": 4,
+            "overriden_lines": 0
+          },
+          "backend/alembic.ini": {
+            "total_additions": 38,
+            "total_deletions": 0,
+            "accepted_lines": 38,
+            "overriden_lines": 0
+          },
+          "backend/alembic/env.py": {
+            "total_additions": 46,
+            "total_deletions": 0,
+            "accepted_lines": 46,
+            "overriden_lines": 0
+          },
+          "backend/alembic/script.py.mako": {
+            "total_additions": 24,
+            "total_deletions": 0,
+            "accepted_lines": 24,
+            "overriden_lines": 0
+          },
+          "backend/alembic/versions/0001_initial_schema.py": {
+            "total_additions": 132,
+            "total_deletions": 8,
+            "accepted_lines": 124,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/health.py": {
+            "total_additions": 17,
+            "total_deletions": 0,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          "backend/app/core/config.py": {
+            "total_additions": 11,
+            "total_deletions": 0,
+            "accepted_lines": 11,
+            "overriden_lines": 0
+          },
+          "backend/app/core/security.py": {
+            "total_additions": 7,
+            "total_deletions": 0,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          },
+          "backend/app/db/base.py": {
+            "total_additions": 5,
+            "total_deletions": 0,
+            "accepted_lines": 5,
+            "overriden_lines": 0
+          },
+          "backend/app/db/session.py": {
+            "total_additions": 7,
+            "total_deletions": 0,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          },
+          "backend/app/main.py": {
+            "total_additions": 7,
+            "total_deletions": 0,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          },
+          "backend/app/models/__init__.py": {
+            "total_additions": 17,
+            "total_deletions": 0,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          "backend/app/models/completion_record.py": {
+            "total_additions": 21,
+            "total_deletions": 0,
+            "accepted_lines": 21,
+            "overriden_lines": 0
+          },
+          "backend/app/models/enums.py": {
+            "total_additions": 18,
+            "total_deletions": 0,
+            "accepted_lines": 18,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_assignment.py": {
+            "total_additions": 45,
+            "total_deletions": 3,
+            "accepted_lines": 42,
+            "overriden_lines": 0
+          },
+          "backend/app/models/teacher_profile.py": {
+            "total_additions": 21,
+            "total_deletions": 0,
+            "accepted_lines": 21,
+            "overriden_lines": 0
+          },
+          "backend/app/models/training_module.py": {
+            "total_additions": 33,
+            "total_deletions": 0,
+            "accepted_lines": 33,
+            "overriden_lines": 0
+          },
+          "backend/app/models/user.py": {
+            "total_additions": 33,
+            "total_deletions": 1,
+            "accepted_lines": 32,
+            "overriden_lines": 0
+          },
+          "backend/requirements.txt": {
+            "total_additions": 7,
+            "total_deletions": 0,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          },
+          "backend/scripts/seed_admin.py": {
+            "total_additions": 38,
+            "total_deletions": 0,
+            "accepted_lines": 38,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
