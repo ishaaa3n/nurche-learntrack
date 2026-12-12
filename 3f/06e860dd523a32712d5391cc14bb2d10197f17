@@ -1,0 +1,121 @@
+backend/app/schemas/module.py
+  s_dd98296692a956::t_52274c6d9b103f 1-50
+backend/app/repositories/assignment_repository.py
+  s_dd98296692a956::t_52274c6d9b103f 1-60
+backend/app/services/module_service.py
+  s_dd98296692a956::t_52274c6d9b103f 1-57
+backend/app/main.py
+  s_dd98296692a956::t_52274c6d9b103f 6,8,17-18
+backend/app/api/v1/assignments.py
+  s_dd98296692a956::t_52274c6d9b103f 1-76
+backend/app/services/assignment_service.py
+  s_dd98296692a956::t_52274c6d9b103f 1-112
+backend/app/repositories/module_repository.py
+  s_dd98296692a956::t_52274c6d9b103f 1-41
+backend/app/models/module_assignment.py
+  s_dd98296692a956::t_3d9586150d6652 21
+backend/app/api/v1/modules.py
+  s_dd98296692a956::t_52274c6d9b103f 1-63
+backend/app/schemas/assignment.py
+  s_dd98296692a956::t_52274c6d9b103f 1-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "3f06e860dd523a32712d5391cc14bb2d10197f17",
+  "branch": "feat/phase-5-completion-and-analytics",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:c78378679e949dcad52a83e53d4fd14d34f23b5a344d43df1839c914e842df2f",
+      "total_additions": 503,
+      "total_deletions": 0,
+      "accepted_lines": 568,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:c78378679e949dcad52a83e53d4fd14d34f23b5a344d43df1839c914e842df2f",
+      "stats": {
+        "total_additions": 503,
+        "total_deletions": 0,
+        "accepted_lines": 568,
+        "overriden_lines": 0,
+        "files": {
+          "backend/app/api/v1/assignments.py": {
+            "total_additions": 76,
+            "total_deletions": 0,
+            "accepted_lines": 76,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/modules.py": {
+            "total_additions": 63,
+            "total_deletions": 0,
+            "accepted_lines": 63,
+            "overriden_lines": 0
+          },
+          "backend/app/main.py": {
+            "total_additions": 4,
+            "total_deletions": 0,
+            "accepted_lines": 27,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_assignment.py": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 43,
+            "overriden_lines": 0
+          },
+          "backend/app/repositories/assignment_repository.py": {
+            "total_additions": 60,
+            "total_deletions": 0,
+            "accepted_lines": 60,
+            "overriden_lines": 0
+          },
+          "backend/app/repositories/module_repository.py": {
+            "total_additions": 41,
+            "total_deletions": 0,
+            "accepted_lines": 41,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/assignment.py": {
+            "total_additions": 39,
+            "total_deletions": 0,
+            "accepted_lines": 39,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/module.py": {
+            "total_additions": 50,
+            "total_deletions": 0,
+            "accepted_lines": 50,
+            "overriden_lines": 0
+          },
+          "backend/app/services/assignment_service.py": {
+            "total_additions": 112,
+            "total_deletions": 0,
+            "accepted_lines": 112,
+            "overriden_lines": 0
+          },
+          "backend/app/services/module_service.py": {
+            "total_additions": 57,
+            "total_deletions": 0,
+            "accepted_lines": 57,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
