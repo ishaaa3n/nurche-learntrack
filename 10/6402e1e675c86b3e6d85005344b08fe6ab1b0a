@@ -1,0 +1,112 @@
+backend/app/repositories/progress_repository.py
+  s_dd98296692a956::t_ef9451457e2f1a 87
+  s_dd98296692a956::t_e6c4ce9d868178 1-20,24-86,88-108,119-196
+  s_dd98296692a956::t_45e4a4cd3e482f 21-23
+  s_dd98296692a956::t_5003856b320a5c 109-118
+backend/app/services/completion_service.py
+  s_dd98296692a956::t_1e4801468004b3 19
+  s_dd98296692a956::t_293a89d7febc8d 1-18,20-63
+backend/app/main.py
+  s_dd98296692a956::t_45e4a4cd3e482f 6,10,21-22
+backend/app/api/v1/admin_progress.py
+  s_dd98296692a956::t_45e4a4cd3e482f 1-49
+backend/app/schemas/progress.py
+  s_dd98296692a956::t_e6c4ce9d868178 1-106
+backend/app/services/progress_service.py
+  s_dd98296692a956::t_45e4a4cd3e482f 162
+  s_dd98296692a956::t_de3269253f01da 119-140,148
+  s_dd98296692a956::t_293a89d7febc8d 1-118,141-147,149-161,163-201
+backend/app/api/v1/teacher_training.py
+  s_dd98296692a956::t_1e4801468004b3 1
+  s_dd98296692a956::t_45e4a4cd3e482f 2-63
+backend/app/schemas/completion.py
+  s_dd98296692a956::t_45e4a4cd3e482f 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "106402e1e675c86b3e6d85005344b08fe6ab1b0a",
+  "branch": "feat/phase-5-completion-and-analytics",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:d7427981a4a91cead0c5af03234b81ea18db130895923f3630a3c1728541da7b",
+      "total_additions": 712,
+      "total_deletions": 25,
+      "accepted_lines": 714,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:d7427981a4a91cead0c5af03234b81ea18db130895923f3630a3c1728541da7b",
+      "stats": {
+        "total_additions": 712,
+        "total_deletions": 25,
+        "accepted_lines": 714,
+        "overriden_lines": 0,
+        "files": {
+          "backend/app/api/v1/admin_progress.py": {
+            "total_additions": 49,
+            "total_deletions": 0,
+            "accepted_lines": 49,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/teacher_training.py": {
+            "total_additions": 69,
+            "total_deletions": 6,
+            "accepted_lines": 63,
+            "overriden_lines": 0
+          },
+          "backend/app/main.py": {
+            "total_additions": 4,
+            "total_deletions": 0,
+            "accepted_lines": 31,
+            "overriden_lines": 0
+          },
+          "backend/app/repositories/progress_repository.py": {
+            "total_additions": 201,
+            "total_deletions": 5,
+            "accepted_lines": 196,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/completion.py": {
+            "total_additions": 5,
+            "total_deletions": 0,
+            "accepted_lines": 5,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/progress.py": {
+            "total_additions": 106,
+            "total_deletions": 0,
+            "accepted_lines": 106,
+            "overriden_lines": 0
+          },
+          "backend/app/services/completion_service.py": {
+            "total_additions": 64,
+            "total_deletions": 1,
+            "accepted_lines": 63,
+            "overriden_lines": 0
+          },
+          "backend/app/services/progress_service.py": {
+            "total_additions": 214,
+            "total_deletions": 13,
+            "accepted_lines": 201,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
