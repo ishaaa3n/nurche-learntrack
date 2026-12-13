@@ -81,17 +81,63 @@ export function AdminTeachersPage() {
   const { accessToken } = useAuth();
   const client = useQueryClient();
   const [formOpen, setFormOpen] = useState(false);
+  const teacherDialogRef = useRef<HTMLElement>(null);
   const teachers = useQuery({ queryKey: ["admin", "teachers"], queryFn: () => api.teachers(accessToken!), enabled: Boolean(accessToken) });
   const create = useMutation({ mutationFn: (data: { full_name: string; email: string; password: string; department?: string }) => api.createTeacher(accessToken!, data), onSuccess: () => { void client.invalidateQueries({ queryKey: ["admin", "teachers"] }); void client.invalidateQueries({ queryKey: ["admin", "dashboard"] }); setFormOpen(false); } });
   const toggle = useMutation({ mutationFn: ({ id, is_active }: { id: string; is_active: boolean }) => api.updateTeacher(accessToken!, id, { is_active }), onSuccess: () => { void client.invalidateQueries({ queryKey: ["admin", "teachers"] }); } });
+  useEffect(() => {
+    if (!formOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const focusToRestore = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.body.style.overflow = "hidden";
+    teacherDialogRef.current?.querySelector<HTMLButtonElement>("[data-teacher-dialog-close]")?.focus();
+    function handleDialogKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setFormOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !teacherDialogRef.current) return;
+      const focusable = Array.from(teacherDialogRef.current.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), a[href], [tabindex]:not([tabindex='-1'])"));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+    document.addEventListener("keydown", handleDialogKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleDialogKeyDown);
+      document.body.style.overflow = previousOverflow;
+      focusToRestore?.focus();
+    };
+  }, [formOpen]);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); const form = new FormData(event.currentTarget);
     create.mutate({ full_name: String(form.get("full_name")), email: String(form.get("email")), password: String(form.get("password")), department: String(form.get("department") || "") || undefined });
   }
-  return <AdminPage eyebrow="PEOPLE" title="Teachers" description="Create teacher accounts and manage who can access training." action={<Button onClick={() => setFormOpen((open) => !open)}><Plus size={17} /> Add teacher</Button>}>
-    {formOpen && <Card className="admin-form-card"><h2>Create a teacher account</h2><p>Share the temporary password with the teacher so they can sign in.</p><form className="admin-form-grid" onSubmit={submit}><label>Full name<Input name="full_name" required maxLength={160} /></label><label>Email<Input name="email" type="email" required /></label><label>Temporary password<Input name="password" type="password" minLength={12} required /><small>At least 12 characters</small></label><label>Department (optional)<Input name="department" maxLength={120} /></label><div className="admin-form-actions"><Button type="button" variant="outline" onClick={() => setFormOpen(false)}>Cancel</Button><Button disabled={create.isPending}>{create.isPending ? "Creating…" : "Create teacher"}</Button></div></form>{create.isError && <AdminError error={create.error} />}</Card>}
+  return <AdminPage eyebrow="PEOPLE" title="Teachers" description="Create teacher accounts and manage who can access training." action={<Button onClick={() => setFormOpen(true)}><Plus size={17} /> Add teacher</Button>}>
     {toggle.isError && <AdminError error={toggle.error} />}
     {teachers.isLoading ? <div className="admin-loading">Loading teachers…</div> : teachers.isError ? <AdminError error={teachers.error} /> : <Card className="admin-table-card"><div className="admin-table-heading"><div><UsersRound size={18} /><strong>{teachers.data?.total ?? 0} teacher accounts</strong></div></div>{teachers.data?.items.length ? <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Teacher</th><th>Department</th><th>Joined</th><th>Status</th><th /></tr></thead><tbody>{teachers.data.items.map((teacher) => <tr key={teacher.id}><td><strong>{teacher.full_name}</strong><small>{teacher.email}</small></td><td>{teacher.department || "—"}</td><td>{new Date(teacher.created_at).toLocaleDateString()}</td><td><span className={`status-pill ${teacher.is_active ? "status-active" : "status-inactive"}`}>{teacher.is_active ? "Active" : "Inactive"}</span></td><td><Button variant="outline" className="small-action" disabled={toggle.isPending} onClick={() => toggle.mutate({ id: teacher.id, is_active: !teacher.is_active })}>{teacher.is_active ? "Deactivate" : "Reactivate"}</Button></td></tr>)}</tbody></table></div> : <div className="admin-empty"><UsersRound size={25} /><strong>No teachers yet</strong><span>Add a teacher to start assigning training.</span></div>}</Card>}
+    {formOpen && <div className="module-authoring-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false); }}>
+      <section ref={teacherDialogRef} className="module-authoring-dialog module-assignment-dialog" role="dialog" aria-modal="true" aria-labelledby="create-teacher-title" tabIndex={-1}>
+        <Card className="admin-form-card module-assignment-card">
+          <div className="module-dialog-heading"><div><p className="eyebrow">PEOPLE</p><h2 id="create-teacher-title">Create a teacher account</h2><p>Share the temporary password with the teacher so they can sign in.</p></div><button className="module-dialog-close" type="button" data-teacher-dialog-close aria-label="Close create teacher dialog" onClick={() => setFormOpen(false)}><X size={18} /></button></div>
+          <form className="admin-form-grid" onSubmit={submit}>
+            <label>Full name<Input name="full_name" required maxLength={160} /></label>
+            <label>Email<Input name="email" type="email" required /></label>
+            <label>Temporary password<Input name="password" type="password" minLength={12} required /><small>At least 12 characters</small></label>
+            <label>Department (optional)<Input name="department" maxLength={120} /></label>
+            <div className="admin-form-actions"><Button type="button" variant="ghost" onClick={() => setFormOpen(false)}>Cancel</Button><Button disabled={create.isPending}>{create.isPending ? "Creating..." : "Create teacher"}</Button></div>
+          </form>
+          {create.isError && <AdminError error={create.error} />}
+        </Card>
+      </section>
+    </div>}
   </AdminPage>;
 }
 

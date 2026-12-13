@@ -248,7 +248,7 @@ export function TeacherCoursePlayerPage() {
           {current.status === "ASSIGNED" && <div className="course-player-start-row"><span>Start this training when you’re ready.</span><Button className="course-player-primary-button" onClick={() => start.mutate()} disabled={start.isPending}>{start.isPending ? "Starting…" : "Start training"}</Button></div>}
 
           {selected.type === "lesson" && <>
-            <section className="course-player-media-stage" aria-label="Lesson materials">
+            <section className={`course-player-media-stage ${selected.lesson.resources.some((resource) => resource.resource_type === "VIDEO") ? "course-player-media-stage-video" : ""}`} aria-label="Lesson materials">
               {selected.lesson.resources.length ? <div className="course-player-resource-list">{selected.lesson.resources.map((resource) => {
                 const attempts = current.h5p_activity_attempts.filter((attempt) => attempt.resource_id === resource.id);
                 return <ResourceLink key={resource.id} resource={resource} assignmentId={assignmentId} refresh={refresh} attempt={attempts[attempts.length - 1]} />;
