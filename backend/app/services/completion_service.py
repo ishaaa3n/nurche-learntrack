@@ -76,4 +76,5 @@ class CompletionService:
         except IntegrityError as exc:
             self.session.rollback()
             raise ConflictError("This assignment has already been completed") from exc
+        self.session.expire(assignment, ["completion_records"])
         return self.get_teacher_assignment(assignment_id, teacher_id)
