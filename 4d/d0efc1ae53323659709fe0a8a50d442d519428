@@ -1,0 +1,188 @@
+backend/app/repositories/progress_repository.py
+  s_dd98296692a956::t_c4271925c372a7 31,48,158
+  s_dd98296692a956::t_77727cc500eb3c 159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "4dd0efc1ae53323659709fe0a8a50d442d519428",
+  "branch": "feat/phase-9-h5p-integration",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:2022ece66803e80b125d61ce6b69733b8e317fd5e71d596a47cb9dc0843105c8",
+      "total_additions": 1168,
+      "total_deletions": 352,
+      "accepted_lines": 2121,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:2022ece66803e80b125d61ce6b69733b8e317fd5e71d596a47cb9dc0843105c8",
+      "stats": {
+        "total_additions": 1168,
+        "total_deletions": 352,
+        "accepted_lines": 2121,
+        "overriden_lines": 0,
+        "files": {
+          "backend/alembic/versions/0004_h5p_activities.py": {
+            "total_additions": 37,
+            "total_deletions": 0,
+            "accepted_lines": 37,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/h5p_content.py": {
+            "total_additions": 18,
+            "total_deletions": 0,
+            "accepted_lines": 18,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/modules.py": {
+            "total_additions": 16,
+            "total_deletions": 0,
+            "accepted_lines": 108,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/teacher_training.py": {
+            "total_additions": 25,
+            "total_deletions": 1,
+            "accepted_lines": 109,
+            "overriden_lines": 0
+          },
+          "backend/app/main.py": {
+            "total_additions": 2,
+            "total_deletions": 0,
+            "accepted_lines": 43,
+            "overriden_lines": 0
+          },
+          "backend/app/models/__init__.py": {
+            "total_additions": 2,
+            "total_deletions": 0,
+            "accepted_lines": 29,
+            "overriden_lines": 0
+          },
+          "backend/app/models/h5p_activity_attempt.py": {
+            "total_additions": 28,
+            "total_deletions": 0,
+            "accepted_lines": 28,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_assignment.py": {
+            "total_additions": 3,
+            "total_deletions": 0,
+            "accepted_lines": 52,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_resource.py": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "backend/app/repositories/progress_repository.py": {
+            "total_additions": 4,
+            "total_deletions": 4,
+            "accepted_lines": 209,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/module.py": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 121,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/progress.py": {
+            "total_additions": 31,
+            "total_deletions": 10,
+            "accepted_lines": 183,
+            "overriden_lines": 0
+          },
+          "backend/app/services/completion_service.py": {
+            "total_additions": 13,
+            "total_deletions": 5,
+            "accepted_lines": 79,
+            "overriden_lines": 0
+          },
+          "backend/app/services/h5p_service.py": {
+            "total_additions": 216,
+            "total_deletions": 17,
+            "accepted_lines": 199,
+            "overriden_lines": 0
+          },
+          "backend/app/services/learning_service.py": {
+            "total_additions": 10,
+            "total_deletions": 0,
+            "accepted_lines": 10,
+            "overriden_lines": 0
+          },
+          "backend/app/services/progress_service.py": {
+            "total_additions": 22,
+            "total_deletions": 0,
+            "accepted_lines": 295,
+            "overriden_lines": 0
+          },
+          "frontend/package.json": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "frontend/src/api/client.ts": {
+            "total_additions": 12,
+            "total_deletions": 2,
+            "accepted_lines": 11,
+            "overriden_lines": 0
+          },
+          "frontend/src/api/types.ts": {
+            "total_additions": 22,
+            "total_deletions": 1,
+            "accepted_lines": 22,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/ModuleAuthoringForm.tsx": {
+            "total_additions": 221,
+            "total_deletions": 131,
+            "accepted_lines": 207,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/AdminPages.tsx": {
+            "total_additions": 118,
+            "total_deletions": 26,
+            "accepted_lines": 110,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/TeacherTrainingPages.tsx": {
+            "total_additions": 150,
+            "total_deletions": 79,
+            "accepted_lines": 96,
+            "overriden_lines": 0
+          },
+          "frontend/src/styles.css": {
+            "total_additions": 196,
+            "total_deletions": 74,
+            "accepted_lines": 135,
+            "overriden_lines": 0
+          },
+          "frontend/src/types/h5p-standalone.d.ts": {
+            "total_additions": 18,
+            "total_deletions": 0,
+            "accepted_lines": 18,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
