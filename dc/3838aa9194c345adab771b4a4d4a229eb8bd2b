@@ -1,0 +1,147 @@
+frontend/src/test/workflows.test.tsx
+  s_dd98296692a956::t_8161c573356db9 233
+  s_dd98296692a956::t_0495bc011725f7 1,3-4,7-152,154-158,160-192,194-213,246-249,252-275,277-286,288-355,358-359
+  s_dd98296692a956::t_923cd73535629a 193,251
+  s_dd98296692a956::t_6064b41eb98159 2
+  s_dd98296692a956::t_361f764052ecfc 276
+  s_dd98296692a956::t_d424e5c9064d7f 5-6,153,159,250,287
+  s_dd98296692a956::t_124c9faf187521 356
+  s_dd98296692a956::t_438a5e7b7e11c9 357
+  s_dd98296692a956::t_485ce341322010 214-232,234-245
+frontend/src/styles.css
+  s_dd98296692a956::t_5be6b287fe907b 879,949
+  s_dd98296692a956::t_5bf3d42a43eb53 863
+frontend/src/pages/TeacherTrainingPages.tsx
+  s_dd98296692a956::t_5bf3d42a43eb53 251
+frontend/src/test/setup.ts
+  s_dd98296692a956::t_0495bc011725f7 1-15
+compose.yaml
+  s_dd98296692a956::t_7474cc2138912b 5-7,22-25,38
+frontend/package.json
+  s_dd98296692a956::t_0495bc011725f7 9-10
+  s_dd98296692a956::t_9bc9bcc21530ec 29-31,36,40-41
+README.md
+  s_dd98296692a956::t_7474cc2138912b 1-12,38-128
+  s_dd98296692a956::t_937b3bdd94b15a 13-37
+frontend/src/pages/AdminPages.tsx
+  s_dd98296692a956::t_9db93dd6999e1a 84,88-118,123
+  s_dd98296692a956::t_e3ca2463bb1bd0 126-140
+frontend/vite.config.ts
+  s_dd98296692a956::t_0495bc011725f7 1,7-11
+.env.example
+  s_dd98296692a956::t_7474cc2138912b 1-9
+docs/AI_DEVELOPMENT_DEMO.md
+  s_dd98296692a956::t_7474cc2138912b 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "dc3838aa9194c345adab771b4a4d4a229eb8bd2b",
+  "branch": "test/phase-12-frontend-workflows",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:e07f7dbea08448e1c11f828c68a602d9b546a3a41879a9118bb74b293023f154",
+      "total_additions": 617,
+      "total_deletions": 29,
+      "accepted_lines": 1020,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:e07f7dbea08448e1c11f828c68a602d9b546a3a41879a9118bb74b293023f154",
+      "stats": {
+        "total_additions": 617,
+        "total_deletions": 29,
+        "accepted_lines": 1020,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 9,
+            "total_deletions": 0,
+            "accepted_lines": 9,
+            "overriden_lines": 0
+          },
+          "README.md": {
+            "total_additions": 129,
+            "total_deletions": 1,
+            "accepted_lines": 128,
+            "overriden_lines": 0
+          },
+          "backend/requirements.txt": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 10,
+            "overriden_lines": 0
+          },
+          "compose.yaml": {
+            "total_additions": 8,
+            "total_deletions": 8,
+            "accepted_lines": 8,
+            "overriden_lines": 0
+          },
+          "docs/AI_DEVELOPMENT_DEMO.md": {
+            "total_additions": 19,
+            "total_deletions": 0,
+            "accepted_lines": 19,
+            "overriden_lines": 0
+          },
+          "frontend/package.json": {
+            "total_additions": 8,
+            "total_deletions": 2,
+            "accepted_lines": 8,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/AdminPages.tsx": {
+            "total_additions": 48,
+            "total_deletions": 2,
+            "accepted_lines": 454,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/TeacherTrainingPages.tsx": {
+            "total_additions": 1,
+            "total_deletions": 1,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "frontend/src/styles.css": {
+            "total_additions": 3,
+            "total_deletions": 2,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "frontend/src/test/setup.ts": {
+            "total_additions": 15,
+            "total_deletions": 0,
+            "accepted_lines": 15,
+            "overriden_lines": 0
+          },
+          "frontend/src/test/workflows.test.tsx": {
+            "total_additions": 371,
+            "total_deletions": 12,
+            "accepted_lines": 359,
+            "overriden_lines": 0
+          },
+          "frontend/vite.config.ts": {
+            "total_additions": 6,
+            "total_deletions": 1,
+            "accepted_lines": 6,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
