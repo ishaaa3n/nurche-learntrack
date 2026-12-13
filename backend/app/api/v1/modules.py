@@ -1,14 +1,43 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Response, status
+from typing import Literal
+
+from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile, status
+from pydantic import HttpUrl
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_db, require_role
+from app.core.errors import InvalidInputError
 from app.models import User, UserRole
-from app.schemas.module import ModuleCreate, ModuleListRead, ModuleRead, ModuleUpdate
+from app.schemas.module import ModuleCreate, ModuleListRead, ModuleRead, ModuleResourceRead, ModuleUpdate
 from app.services.module_service import ModuleService
+from app.services.module_resource_service import ModuleResourceService
 
 router = APIRouter(prefix="/modules", tags=["training modules"])
+
+
+@router.post("/{module_id}/lessons/{lesson_id}/resources", response_model=ModuleResourceRead, status_code=201)
+def upload_module_resource(
+    module_id: UUID,
+    lesson_id: UUID,
+    file: UploadFile = File(...),
+    resource_type: Literal["VIDEO", "PDF", "PRESENTATION"] = Form(...),
+    title: str | None = Form(default=None),
+    transcript_url: HttpUrl | None = Form(default=None),
+    _: User = Depends(require_role(UserRole.ADMIN)),
+    session: Session = Depends(get_db),
+) -> ModuleResourceRead:
+    if file.filename is None:
+        raise InvalidInputError("Uploaded file must have a filename")
+    return ModuleResourceService(session).upload(
+        module_id,
+        lesson_id,
+        resource_type,
+        file.file,
+        file.filename,
+        title,
+        str(transcript_url) if transcript_url else None,
+    )
 
 
 @router.get("", response_model=ModuleListRead)

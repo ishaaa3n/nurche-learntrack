@@ -1,4 +1,4 @@
-import type { AdminAssignment, AdminDashboardData, AdminProgressItem, AuthToken, ModuleCreatePayload, ModuleRecord, QuizAttempt, TeacherAssignment, TeacherProgressData, TeacherRecord, User } from "./types";
+import type { AdminAssignment, AdminDashboardData, AdminProgressItem, AuthToken, ModuleCreatePayload, ModuleRecord, ModuleResource, QuizAttempt, TeacherAssignment, TeacherProgressData, TeacherRecord, User } from "./types";
 
 interface Page<T> { items: T[]; total: number; offset: number; limit: number }
 
@@ -16,14 +16,16 @@ export class ApiError extends Error {
 
 async function request<T>(path: string, options: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
   let response: Response;
+  const isFormData = options.body instanceof FormData;
+  const requestBody = options.body instanceof FormData ? options.body : options.body ? JSON.stringify(options.body) : undefined;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method: options.method ?? "GET",
       headers: {
-        ...(options.body ? { "Content-Type": "application/json" } : {}),
+        ...(options.body && !isFormData ? { "Content-Type": "application/json" } : {}),
         ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
       },
-      body: options.body ? JSON.stringify(options.body) : undefined,
+      body: requestBody,
     });
   } catch {
     throw new ApiError("We couldn’t reach Nurche. Check your connection and try again.", 0);
@@ -42,6 +44,20 @@ async function request<T>(path: string, options: { method?: string; body?: unkno
   return response.json() as Promise<T>;
 }
 
+async function requestBlob(path: string, token: string): Promise<Blob> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, { headers: { Authorization: `Bearer ${token}` } });
+  } catch {
+    throw new ApiError("We couldn’t reach Nurche. Check your connection and try again.", 0);
+  }
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null) as { error?: { message?: string }; detail?: string } | null;
+    throw new ApiError(payload?.error?.message ?? payload?.detail ?? "Could not load this resource.", response.status);
+  }
+  return response.blob();
+}
+
 export const api = {
   login: (email: string, password: string) =>
     request<AuthToken>("/auth/login", { method: "POST", body: { email, password } }),
@@ -57,6 +73,9 @@ export const api = {
   createModule: (token: string, data: ModuleCreatePayload) =>
     request<ModuleRecord>("/modules", { method: "POST", token, body: data }),
   deleteModule: (token: string, id: string) => request<void>(`/modules/${id}`, { method: "DELETE", token }),
+  uploadModuleResource: (token: string, moduleId: string, lessonId: string, data: FormData) =>
+    request<ModuleResource>(`/modules/${moduleId}/lessons/${lessonId}/resources`, { method: "POST", token, body: data }),
+  moduleResourceFile: (token: string, id: string) => requestBlob(`/resources/${id}/file`, token),
   assignments: (token: string) => request<Page<AdminAssignment>>("/assignments?limit=100", { token }),
   createAssignments: (token: string, data: { teacher_ids: string[]; module_ids: string[]; due_date: string }) =>
     request<AdminAssignment[]>("/assignments", { method: "POST", token, body: data }),

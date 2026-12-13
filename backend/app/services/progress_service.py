@@ -57,6 +57,9 @@ def teacher_assignment_read(assignment: ModuleAssignment, now: datetime) -> Teac
                             "resource_type": resource.resource_type,
                             "url": resource.url,
                             "transcript_url": resource.transcript_url,
+                            "original_filename": resource.original_filename,
+                            "content_type": resource.content_type,
+                            "file_size": resource.file_size,
                             "position": resource.position,
                         }
                         for resource in lesson.resources

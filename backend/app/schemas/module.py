@@ -15,10 +15,17 @@ class ModuleResourceCreate(BaseModel):
     transcript_url: HttpUrl | None = None
 
 
-class ModuleResourceRead(ModuleResourceCreate):
+class ModuleResourceRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
+    title: str
+    resource_type: Literal["VIDEO", "PDF", "PRESENTATION", "LINK"]
+    url: str | None
+    transcript_url: str | None
+    original_filename: str | None
+    content_type: str | None
+    file_size: int | None
     position: int
 
 

@@ -22,6 +22,9 @@ services:
       DATABASE_URL: postgresql+psycopg://nurche:nurche@db:5432/nurche
       JWT_SECRET_KEY: local-development-secret-change-before-deployment
       CORS_ORIGINS: '["http://localhost:5173","http://127.0.0.1:5173"]'
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - nurche-uploads:/app/uploads
     ports:
       - "8000:8000"
     depends_on:
@@ -40,3 +43,4 @@ services:
 
 volumes:
   nurche-postgres:
+  nurche-uploads:

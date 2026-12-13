@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Archive, BookOpen, Plus, UsersRound } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { Archive, BookOpen, FileUp, Plus, UsersRound } from "lucide-react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { api, ApiError } from "../api/client";
 import { useAuth } from "../auth/AuthProvider";
 import { Button, Card, Input } from "../components/ui";
 import { ModuleAuthoringForm } from "../components/ModuleAuthoringForm";
+import type { ModuleRecord } from "../api/types";
 
 function AdminPage({ eyebrow, title, description, action, children }: {
   eyebrow: string; title: string; description: string; action?: ReactNode; children: ReactNode;
@@ -19,6 +20,43 @@ function Notice({ children, error = false }: { children: ReactNode; error?: bool
 
 function AdminError({ error }: { error: unknown }) {
   return <Notice error>{error instanceof ApiError ? error.message : "Could not complete that action. Please try again."}</Notice>;
+}
+
+function ModuleResourceUploadPanel({ module, token }: { module: ModuleRecord; token: string }) {
+  const client = useQueryClient();
+  const [lessonId, setLessonId] = useState(module.lessons[0]?.id ?? "");
+  const [resourceType, setResourceType] = useState<"VIDEO" | "PDF" | "PRESENTATION">("VIDEO");
+  const [file, setFile] = useState<File | null>(null);
+  const [title, setTitle] = useState("");
+  const [transcriptUrl, setTranscriptUrl] = useState("");
+  const fileInput = useRef<HTMLInputElement>(null);
+  const upload = useMutation({
+    mutationFn: () => {
+      if (!file) throw new Error("Choose a file to upload.");
+      if (file.size > 50 * 1024 * 1024) throw new Error("Files must be 50 MB or smaller.");
+      const data = new FormData();
+      data.append("file", file);
+      data.append("resource_type", resourceType);
+      if (title.trim()) data.append("title", title.trim());
+      if (transcriptUrl.trim()) data.append("transcript_url", transcriptUrl.trim());
+      return api.uploadModuleResource(token, module.id, lessonId, data);
+    },
+    onSuccess: () => { void client.invalidateQueries({ queryKey: ["admin", "modules"] }); setFile(null); setTitle(""); setTranscriptUrl(""); if (fileInput.current) fileInput.current.value = ""; },
+  });
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!file) return;
+    upload.mutate();
+  }
+  if (!module.lessons.length) return <div className="module-upload-empty">Add a lesson before uploading materials.</div>;
+  return <div className="module-upload-panel"><div className="module-upload-attached"><strong>Attached materials</strong>{module.lessons.map((lesson) => lesson.resources.map((resource) => <span key={resource.id}>{lesson.title}: {resource.title}{resource.original_filename ? ` · ${resource.original_filename}` : " · linked resource"}</span>))}</div><form className="module-upload-form" onSubmit={submit}>
+    <label>Lesson<select value={lessonId} onChange={(event) => setLessonId(event.target.value)}>{module.lessons.map((lesson) => <option value={lesson.id} key={lesson.id}>{lesson.title}</option>)}</select></label>
+    <label>File type<select value={resourceType} onChange={(event) => setResourceType(event.target.value as typeof resourceType)}><option value="VIDEO">Video</option><option value="PDF">PDF</option><option value="PRESENTATION">Presentation</option></select></label>
+    <label>Display title (optional)<Input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={200} placeholder="Defaults to the filename" /></label>
+    <label className="module-upload-file">Choose file<Input ref={fileInput} type="file" accept={resourceType === "VIDEO" ? ".mp4,.webm,video/mp4,video/webm" : resourceType === "PDF" ? ".pdf,application/pdf" : ".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"} onChange={(event) => setFile(event.target.files?.[0] ?? null)} required /></label>
+    {resourceType === "VIDEO" && <label className="module-upload-transcript">Captions or transcript URL (optional)<Input type="url" value={transcriptUrl} onChange={(event) => setTranscriptUrl(event.target.value)} placeholder="https://…" /></label>}
+    <div className="module-upload-submit"><small>MP4/WebM, PDF, PPT/PPTX · up to 50 MB</small><Button disabled={!file || upload.isPending}><FileUp size={15} />{upload.isPending ? "Uploading…" : "Upload material"}</Button></div>
+  </form>{upload.isSuccess && <Notice>Material uploaded and available to assigned teachers.</Notice>}{upload.isError && <AdminError error={upload.error} />}</div>;
 }
 
 export function AdminTeachersPage() {
@@ -47,7 +85,7 @@ export function AdminModulesPage() {
   return <AdminPage eyebrow="LEARNING CONTENT" title="Training modules" description="Build the lessons teachers will use in their learning path." action={<Button onClick={() => setFormOpen((open) => !open)}><Plus size={17} /> Create module</Button>}>
     {formOpen && <ModuleAuthoringForm onSubmit={(data) => create.mutate(data)} onCancel={() => setFormOpen(false)} isPending={create.isPending} error={create.isError ? (create.error instanceof ApiError ? create.error.message : "Could not save the module. Try again.") : undefined} />}
     {archive.isError && <AdminError error={archive.error} />}
-    {modules.isLoading ? <div className="admin-loading">Loading modules…</div> : modules.isError ? <AdminError error={modules.error} /> : <Card className="admin-table-card"><div className="admin-table-heading"><div><BookOpen size={18} /><strong>{modules.data?.total ?? 0} training modules</strong></div></div>{modules.data?.items.length ? <div className="admin-module-grid">{modules.data.items.map((module) => <article className="admin-module-card" key={module.id}><div className="admin-module-meta"><span>{module.category}</span><span>{module.estimated_duration} min</span></div><h2>{module.title}</h2><p>{module.description}</p><div className="admin-module-footer"><span>{module.difficulty_level.toLowerCase()}</span><Button variant="outline" className="small-action" disabled={archive.isPending} onClick={() => { if (window.confirm(`Archive “${module.title}”?`)) archive.mutate(module.id); }}><Archive size={14} /> Archive</Button></div></article>)}</div> : <div className="admin-empty"><BookOpen size={25} /><strong>No modules yet</strong><span>Create a learning module before assigning teacher training.</span></div>}</Card>}
+    {modules.isLoading ? <div className="admin-loading">Loading modules…</div> : modules.isError ? <AdminError error={modules.error} /> : <Card className="admin-table-card"><div className="admin-table-heading"><div><BookOpen size={18} /><strong>{modules.data?.total ?? 0} training modules</strong></div></div>{modules.data?.items.length ? <div className="admin-module-grid">{modules.data.items.map((module) => <article className="admin-module-card" key={module.id}><div className="admin-module-meta"><span>{module.category}</span><span>{module.estimated_duration} min</span></div><h2>{module.title}</h2><p>{module.description}</p><div className="admin-module-meta admin-module-counts"><span>{module.lessons.length} lessons</span><span>{module.questions.length} quiz questions</span></div><details className="module-resource-manager"><summary><FileUp size={15} /> Add or manage materials ({module.lessons.reduce((count, lesson) => count + lesson.resources.length, 0)})</summary>{accessToken && <ModuleResourceUploadPanel key={module.id} module={module} token={accessToken} />}</details><div className="admin-module-footer"><span>{module.difficulty_level.toLowerCase()}</span><Button variant="outline" className="small-action" disabled={archive.isPending} onClick={() => { if (window.confirm(`Archive “${module.title}”?`)) archive.mutate(module.id); }}><Archive size={14} /> Archive</Button></div></article>)}</div> : <div className="admin-empty"><BookOpen size={25} /><strong>No modules yet</strong><span>Create a learning module before assigning teacher training.</span></div>}</Card>}
   </AdminPage>;
 }
 

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowUpRight, BookOpen, Check, CircleCheck, Clock3, FileText, PlayCircle } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, ApiError } from "../api/client";
 import type { ModuleResource, TeacherAssignment } from "../api/types";
@@ -38,8 +38,37 @@ export function TeacherTrainingListPage() {
 }
 
 function ResourceLink({ resource }: { resource: ModuleResource }) {
+  const { accessToken } = useAuth();
+  const [source, setSource] = useState<string | null>(resource.url);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => () => { if (source?.startsWith("blob:")) URL.revokeObjectURL(source); }, [source]);
   const Icon = resource.resource_type === "VIDEO" ? PlayCircle : FileText;
-  return <div className="lesson-resource"><a href={resource.url} target="_blank" rel="noopener noreferrer"><Icon size={17} /><span><strong>{resource.title}</strong><small>{resource.resource_type.toLowerCase()}</small></span><ArrowUpRight size={15} /></a>{resource.resource_type === "VIDEO" && resource.transcript_url && <a className="lesson-transcript-link" href={resource.transcript_url} target="_blank" rel="noopener noreferrer">Open transcript or captions</a>}</div>;
+  async function loadResource() {
+    if (source || !accessToken) return;
+    setLoading(true);
+    setError("");
+    try {
+      const blob = await api.moduleResourceFile(accessToken, resource.id);
+      setSource(URL.createObjectURL(blob));
+    } catch (cause) {
+      setError(cause instanceof ApiError ? cause.message : "Could not load this resource.");
+    } finally {
+      setLoading(false);
+    }
+  }
+  const inlineVideo = resource.resource_type === "VIDEO" && source;
+  const inlinePdf = resource.resource_type === "PDF" && source;
+  const vttCaptions = resource.transcript_url && /\.vtt(?:$|\?)/i.test(resource.transcript_url);
+  return <div className="lesson-resource">
+    <div className="lesson-resource-header"><Icon size={17} /><span><strong>{resource.title}</strong><small>{resource.original_filename || resource.resource_type.toLowerCase()}{resource.file_size ? ` · ${(resource.file_size / 1024 / 1024).toFixed(1)} MB` : ""}</small></span>
+      {resource.url ? <a className="lesson-resource-action" href={resource.url} target="_blank" rel="noopener noreferrer">Open <ArrowUpRight size={14} /></a> : resource.resource_type === "PRESENTATION" ? source ? <a className="lesson-resource-action" href={source} download={resource.original_filename || resource.title}>Download <ArrowUpRight size={14} /></a> : <button className="lesson-resource-action" type="button" onClick={() => void loadResource()} disabled={loading}>{loading ? "Loading…" : "Download"}</button> : source && !resource.url ? <button className="lesson-resource-action" type="button" onClick={() => setSource(null)}>Close preview</button> : <button className="lesson-resource-action" type="button" onClick={() => void loadResource()} disabled={loading}>{loading ? "Loading…" : "Preview"}</button>}
+    </div>
+    {inlineVideo && <video className="lesson-resource-video" controls preload="metadata" crossOrigin="anonymous" src={source}>{vttCaptions && <track kind="captions" src={resource.transcript_url!} srcLang="en" label="Captions" default />}</video>}
+    {inlinePdf && <iframe className="lesson-resource-pdf" title={resource.title} src={source} />}
+    {resource.transcript_url && !vttCaptions && <a className="lesson-transcript-link" href={resource.transcript_url} target="_blank" rel="noopener noreferrer">Open transcript or captions</a>}
+    {error && <span className="lesson-resource-error" role="alert">{error}</span>}
+  </div>;
 }
 
 export function TeacherModulePage() {

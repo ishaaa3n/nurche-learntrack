@@ -51,8 +51,11 @@ export interface ModuleResource {
   id: string;
   title: string;
   resource_type: "VIDEO" | "PDF" | "PRESENTATION" | "LINK";
-  url: string;
+  url: string | null;
   transcript_url: string | null;
+  original_filename: string | null;
+  content_type: string | null;
+  file_size: number | null;
   position: number;
 }
 
