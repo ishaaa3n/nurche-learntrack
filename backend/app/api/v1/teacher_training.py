@@ -7,8 +7,9 @@ from sqlalchemy.orm import Session
 from app.api.dependencies import get_db, require_role
 from app.models import User, UserRole
 from app.schemas.completion import CompletionCreate
-from app.schemas.progress import TeacherAssignmentRead, TeacherProgressRead
+from app.schemas.progress import QuizAttemptRead, QuizSubmit, TeacherAssignmentRead, TeacherProgressRead
 from app.services.completion_service import CompletionService
+from app.services.learning_service import LearningService
 from app.services.progress_service import ProgressService, teacher_assignment_read
 
 router = APIRouter(prefix="/teacher", tags=["teacher training"])
@@ -48,6 +49,27 @@ def start_assignment(
 ) -> TeacherAssignmentRead:
     assignment = CompletionService(session).start_assignment(assignment_id, user.id)
     return teacher_assignment_read(assignment, datetime.now(timezone.utc))
+
+
+@router.post("/assignments/{assignment_id}/lessons/{lesson_id}/complete", response_model=TeacherAssignmentRead)
+def complete_lesson(
+    assignment_id: UUID,
+    lesson_id: UUID,
+    user: User = Depends(require_role(UserRole.TEACHER)),
+    session: Session = Depends(get_db),
+) -> TeacherAssignmentRead:
+    assignment = LearningService(session).mark_lesson_complete(assignment_id, lesson_id, user.id)
+    return teacher_assignment_read(assignment, datetime.now(timezone.utc))
+
+
+@router.post("/assignments/{assignment_id}/quiz-attempts", response_model=QuizAttemptRead)
+def submit_quiz(
+    assignment_id: UUID,
+    data: QuizSubmit,
+    user: User = Depends(require_role(UserRole.TEACHER)),
+    session: Session = Depends(get_db),
+) -> QuizAttemptRead:
+    return LearningService(session).submit_quiz(assignment_id, user.id, data.answers)
 
 
 @router.post("/assignments/{assignment_id}/complete", response_model=TeacherAssignmentRead)

@@ -14,8 +14,11 @@ from app.schemas.progress import (
     ModuleProgressRead,
     RecentActivityRead,
     TeacherAssignmentRead,
+    TeacherLessonRead,
     TeacherModuleRead,
+    TeacherQuestionRead,
     TeacherProgressRead,
+    QuizAttemptSummaryRead,
     UpcomingDeadlineRead,
 )
 from app.schemas.teacher import TeacherRead
@@ -41,6 +44,39 @@ def teacher_assignment_read(assignment: ModuleAssignment, now: datetime) -> Teac
             category=module.category,
             difficulty_level=module.difficulty_level,
             estimated_duration=module.estimated_duration,
+            lessons=[
+                TeacherLessonRead(
+                    id=lesson.id,
+                    title=lesson.title,
+                    content=lesson.content,
+                    position=lesson.position,
+                    resources=[
+                        {
+                            "id": resource.id,
+                            "title": resource.title,
+                            "resource_type": resource.resource_type,
+                            "url": resource.url,
+                            "transcript_url": resource.transcript_url,
+                            "position": resource.position,
+                        }
+                        for resource in lesson.resources
+                    ],
+                )
+                for lesson in module.lessons
+            ],
+            questions=[
+                TeacherQuestionRead(
+                    id=question.id,
+                    prompt=question.prompt,
+                    options=question.options,
+                    explanation=question.explanation,
+                    position=question.position,
+                )
+                for question in module.questions
+            ],
+            passing_score=module.passing_score,
+            practice_prompt=module.practice_prompt,
+            reflection_prompt=module.reflection_prompt,
         ),
         assigned_at=assignment.assigned_at,
         due_date=assignment.due_date,
@@ -56,10 +92,39 @@ def teacher_assignment_read(assignment: ModuleAssignment, now: datetime) -> Teac
             )
             for item in assignment.completion_records
         ],
+        completed_lesson_ids=[progress.lesson_id for progress in assignment.lesson_progress],
+        latest_quiz_attempt=(
+            QuizAttemptSummaryRead(
+                id=assignment.quiz_attempts[-1].id,
+                score_percentage=assignment.quiz_attempts[-1].score_percentage,
+                passed=assignment.quiz_attempts[-1].passed,
+                submitted_at=assignment.quiz_attempts[-1].submitted_at,
+                feedback=[
+                    {
+                        "question_id": question.id,
+                        "selected_option": next(
+                            answer["selected_option"]
+                            for answer in assignment.quiz_attempts[-1].answers
+                            if answer["question_id"] == str(question.id)
+                        ),
+                        "correct": next(
+                            answer["selected_option"]
+                            for answer in assignment.quiz_attempts[-1].answers
+                            if answer["question_id"] == str(question.id)
+                        ) == question.correct_option,
+                        "explanation": question.explanation,
+                    }
+                    for question in assignment.module.questions
+                ],
+            )
+            if assignment.quiz_attempts
+            else None
+        ),
     )
 
 
 def admin_progress_item(assignment: ModuleAssignment, now: datetime) -> AdminProgressItemRead:
+    latest_attempt = assignment.quiz_attempts[-1] if assignment.quiz_attempts else None
     return AdminProgressItemRead(
         assignment_id=assignment.id,
         teacher_id=assignment.teacher_id,
@@ -79,6 +144,10 @@ def admin_progress_item(assignment: ModuleAssignment, now: datetime) -> AdminPro
             )
             for item in assignment.completion_records
         ],
+        completed_lessons=len(assignment.lesson_progress),
+        total_lessons=len(assignment.module.lessons),
+        latest_quiz_score=latest_attempt.score_percentage if latest_attempt else None,
+        quiz_passed=latest_attempt.passed if latest_attempt else None,
     )
 
 

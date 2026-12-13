@@ -1,9 +1,9 @@
 from uuid import UUID
 
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
-from app.models import TrainingModule
+from app.models import ModuleLesson, TrainingModule
 
 
 class ModuleRepository:
@@ -11,7 +11,15 @@ class ModuleRepository:
         self.session = session
 
     def get(self, module_id: UUID) -> TrainingModule | None:
-        return self.session.get(TrainingModule, module_id)
+        query = (
+            select(TrainingModule)
+            .options(
+                selectinload(TrainingModule.lessons).selectinload(ModuleLesson.resources),
+                selectinload(TrainingModule.questions),
+            )
+            .where(TrainingModule.id == module_id)
+        )
+        return self.session.scalar(query)
 
     def list(
         self,
@@ -21,7 +29,14 @@ class ModuleRepository:
         category: str | None,
         include_archived: bool,
     ) -> list[TrainingModule]:
-        query = select(TrainingModule).order_by(TrainingModule.created_at.desc(), TrainingModule.id)
+        query = (
+            select(TrainingModule)
+            .options(
+                selectinload(TrainingModule.lessons).selectinload(ModuleLesson.resources),
+                selectinload(TrainingModule.questions),
+            )
+            .order_by(TrainingModule.created_at.desc(), TrainingModule.id)
+        )
         if not include_archived:
             query = query.where(TrainingModule.archived_at.is_(None))
         if search:

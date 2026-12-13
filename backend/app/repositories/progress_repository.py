@@ -8,6 +8,7 @@ from app.models import (
     AssignmentStatus,
     CompletionRecord,
     ModuleAssignment,
+    ModuleLesson,
     TrainingModule,
     User,
     UserRole,
@@ -26,6 +27,10 @@ class ProgressRepository:
             .options(
                 joinedload(ModuleAssignment.module),
                 selectinload(ModuleAssignment.completion_records),
+                selectinload(ModuleAssignment.lesson_progress),
+                selectinload(ModuleAssignment.quiz_attempts),
+                selectinload(ModuleAssignment.module).selectinload(TrainingModule.lessons).selectinload(ModuleLesson.resources),
+                selectinload(ModuleAssignment.module).selectinload(TrainingModule.questions),
             )
             .where(ModuleAssignment.id == assignment_id, ModuleAssignment.teacher_id == teacher_id)
         )
@@ -39,6 +44,10 @@ class ProgressRepository:
             .options(
                 joinedload(ModuleAssignment.module),
                 selectinload(ModuleAssignment.completion_records),
+                selectinload(ModuleAssignment.lesson_progress),
+                selectinload(ModuleAssignment.quiz_attempts),
+                selectinload(ModuleAssignment.module).selectinload(TrainingModule.lessons).selectinload(ModuleLesson.resources),
+                selectinload(ModuleAssignment.module).selectinload(TrainingModule.questions),
             )
             .where(ModuleAssignment.teacher_id == teacher_id, ModuleAssignment.cancelled_at.is_(None))
             .order_by(ModuleAssignment.due_date, ModuleAssignment.assigned_at.desc())
@@ -145,6 +154,10 @@ class ProgressRepository:
                 joinedload(ModuleAssignment.teacher),
                 joinedload(ModuleAssignment.module),
                 selectinload(ModuleAssignment.completion_records),
+                selectinload(ModuleAssignment.lesson_progress),
+                selectinload(ModuleAssignment.quiz_attempts),
+                selectinload(ModuleAssignment.module).selectinload(TrainingModule.lessons),
+                selectinload(ModuleAssignment.module).selectinload(TrainingModule.questions),
             )
             .where(*filters)
             .order_by(ModuleAssignment.due_date, ModuleAssignment.assigned_at.desc())

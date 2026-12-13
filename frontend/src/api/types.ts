@@ -38,14 +38,87 @@ export interface TeacherModule {
   category: string;
   difficulty_level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
   estimated_duration: number;
+  learning_objectives: string[];
+  content: string;
+  lessons: ModuleLesson[];
+  questions: ModuleQuestion[];
+  passing_score: number;
+  practice_prompt: string | null;
+  reflection_prompt: string | null;
+}
+
+export interface ModuleResource {
+  id: string;
+  title: string;
+  resource_type: "VIDEO" | "PDF" | "PRESENTATION" | "LINK";
+  url: string;
+  transcript_url: string | null;
+  position: number;
+}
+
+export interface ModuleLesson {
+  id: string;
+  title: string;
+  content: string;
+  position: number;
+  resources: ModuleResource[];
+}
+
+export interface ModuleQuestion {
+  id: string;
+  prompt: string;
+  options: string[];
+  explanation: string;
+  position: number;
+}
+
+export interface AdminModuleQuestion extends ModuleQuestion {
+  correct_option: number;
+}
+
+export interface AdminModule extends Omit<TeacherModule, "questions"> {
+  questions: AdminModuleQuestion[];
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+  archived_at: string | null;
+}
+
+export interface ModuleCreatePayload {
+  title: string;
+  description: string;
+  learning_objectives: string[];
+  content: string;
+  category: string;
+  difficulty_level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+  estimated_duration: number;
+  lessons: Array<{ title: string; content: string; resources: Array<{ title: string; resource_type: ModuleResource["resource_type"]; url: string; transcript_url: string | null }> }>;
+  questions: Array<{ prompt: string; options: string[]; correct_option: number; explanation: string }>;
+  passing_score: number;
+  practice_prompt: string | null;
+  reflection_prompt: string | null;
+}
+
+export interface QuizAttempt {
+  id: string;
+  score_percentage: number;
+  passed: boolean;
+  submitted_at: string;
+  feedback: Array<{ question_id: string; selected_option: number; correct: boolean; explanation: string }>;
 }
 
 export interface TeacherAssignment {
   id: string;
   module: TeacherModule;
+  assigned_at: string;
   due_date: string;
   status: "ASSIGNED" | "IN_PROGRESS" | "COMPLETED";
+  started_at: string | null;
+  completed_at: string | null;
   overdue: boolean;
+  completion_records: Array<{ id: string; completion_notes: string; submitted_at: string }>;
+  completed_lesson_ids: string[];
+  latest_quiz_attempt: QuizAttempt | null;
 }
 
 export interface TeacherProgressData {
@@ -72,9 +145,8 @@ export interface TeacherRecord {
   joining_date: string | null;
 }
 
-export interface ModuleRecord extends TeacherModule {
-  learning_objectives: string[];
-  content: string;
+export interface ModuleRecord extends Omit<TeacherModule, "questions"> {
+  questions: AdminModuleQuestion[];
   created_by: string;
   created_at: string;
   updated_at: string;
@@ -108,4 +180,8 @@ export interface AdminProgressItem {
   completed_at: string | null;
   overdue: boolean;
   completion_records: Array<{ id: string; completion_notes: string; submitted_at: string }>;
+  completed_lessons: number;
+  total_lessons: number;
+  latest_quiz_score: number | null;
+  quiz_passed: boolean | null;
 }

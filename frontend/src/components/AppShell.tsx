@@ -17,6 +17,10 @@ const adminLinks = [
   { to: "/admin/assignments", label: "Assignments", icon: ClipboardList },
   { to: "/admin/progress", label: "Progress", icon: ClipboardList },
 ];
+const teacherLinks = [
+  { to: "/teacher/dashboard", label: "Overview", icon: LayoutDashboard },
+  { to: "/teacher/training", label: "My training", icon: BookOpen },
+];
 
 export function AppShell({ role }: AppShellProps) {
   const { user, logout } = useAuth();
@@ -29,7 +33,7 @@ export function AppShell({ role }: AppShellProps) {
         <div className="sidebar-brand"><img src="/images/logo.png" alt="Nurche" /></div>
         <div className="sidebar-role">{roleNames[role]} workspace</div>
         <nav className="sidebar-nav" aria-label="Main navigation">
-          {(role === "ADMIN" ? adminLinks : [{ to: "/teacher/dashboard", label: "Overview", icon: LayoutDashboard }]).map(({ to, label, icon: Icon }) => <NavLink key={to} end className={({ isActive }) => `sidebar-link ${isActive ? "sidebar-link-active" : ""}`} to={to} onClick={() => setMenuOpen(false)}>
+          {(role === "ADMIN" ? adminLinks : teacherLinks).map(({ to, label, icon: Icon }) => <NavLink key={to} className={({ isActive }) => `sidebar-link ${isActive ? "sidebar-link-active" : ""}`} to={to} onClick={() => setMenuOpen(false)}>
             <Icon size={18} strokeWidth={1.8} /><span>{label}</span>
           </NavLink>)}
         </nav>
