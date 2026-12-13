@@ -860,6 +860,7 @@ h1, h2, h3 { font-family: "Fraunces", Georgia, serif; color: var(--ink); }
 .course-player-sidebar-footer a { display: inline-flex; align-items: center; gap: 7px; color: var(--forest); font-size: 12px; }
 .course-player-main { min-width: 0; overflow: auto; background: var(--cp-bg); }
 .course-player-content { display: grid; width: 100%; max-width: 1600px; gap: 14px; margin: 0 auto; padding: 17px 18px 24px; }
+.course-player-media-stage-video { width: min(100%, 1080px); margin-inline: auto; }
 .course-player-main-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; }
 .course-player-main-heading .course-player-eyebrow { margin-bottom: 4px; color: var(--forest); }
 .course-player-main-heading h2 { margin: 0; color: var(--ink); font-family: "Fraunces", Georgia, serif; font-size: clamp(21px, 2vw, 29px); font-weight: 650; line-height: 1.3; }
@@ -875,7 +876,7 @@ h1, h2, h3 { font-family: "Fraunces", Georgia, serif; color: var(--ink); }
 .course-player-page .lesson-resource-header small { font-size: 11px; }
 .course-player-page .lesson-resource-action { min-height: 38px; padding: 0 11px; border: 1px solid var(--cp-border); background: #fff; color: var(--cp-ink); font-size: 12px; }
 .course-player-page .lesson-resource-action:hover { border-color: var(--forest); background: var(--sage); }
-.course-player-page .lesson-resource-video { width: 100%; max-height: none; aspect-ratio: 16 / 9; object-fit: contain; background: #111827; }
+.course-player-page .lesson-resource-video { width: min(100%, 960px); max-height: min(56vh, 540px); margin-inline: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #111827; }
 .course-player-page .lesson-resource-video-loading { display: grid; min-height: 240px; aspect-ratio: 16 / 9; place-items: center; background: var(--sage); color: var(--forest); font-size: 14px; }
 .course-player-page .lesson-resource-pdf { height: min(70vh, 720px); }
 .course-player-page .h5p-player, .course-player-page .h5p-player iframe { min-height: min(68vh, 680px); }
@@ -945,7 +946,7 @@ h1, h2, h3 { font-family: "Fraunces", Georgia, serif; color: var(--ink); }
   .course-player-main-heading h2 { font-size: 21px; }
   .course-player-status { margin-top: 13px; padding: 5px 7px; font-size: 10px; }
   .course-player-page .lesson-resource { padding: 8px; }
-  .course-player-page .lesson-resource-video { aspect-ratio: 16 / 10; }
+  .course-player-page .lesson-resource-video { max-height: 48vh; aspect-ratio: 16 / 10; }
   .course-player-page .lesson-resource-video-loading { min-height: 180px; aspect-ratio: 16 / 10; }
   .course-player-notes { padding: 15px; }
   .course-player-bottom-nav .course-player-primary-button, .course-player-bottom-nav .course-player-secondary-button { padding: 0 10px !important; }
