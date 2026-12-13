@@ -1,0 +1,352 @@
+frontend/index.html
+  s_dd98296692a956::t_aa349936ced80d 1-14
+frontend/src/pages/AdminPages.tsx
+  s_dd98296692a956::t_9604915d523008 1-2,4-9,11-14,16-77
+  s_dd98296692a956::t_ef3cd30168d738 3,10,15
+frontend/src/api/types.ts
+  s_dd98296692a956::t_aa349936ced80d 1-62
+  s_dd98296692a956::t_dcad0bc3c7eb59 63-111
+frontend/src/components/ui.tsx
+  s_dd98296692a956::t_aa349936ced80d 1-3,5-14,17-29,31-32,34,36-40,42-47,49-57
+  s_dd98296692a956::t_7af544a62c30bc 4,30,33,41
+  s_dd98296692a956::t_df0ef5b5cf34fd 15
+  s_dd98296692a956::t_84b76babc2ff79 16,48
+  s_dd98296692a956::t_efa66a440c8096 35
+frontend/package.json
+  s_dd98296692a956::t_aa349936ced80d 1-16,18-35
+  s_dd98296692a956::t_446dcd291e2473 17
+frontend/src/components/TrainingIllustration.tsx
+  s_dd98296692a956::t_aa349936ced80d 1-49
+frontend/src/pages/LoginPage.tsx
+  s_dd98296692a956::t_aa349936ced80d 2-35,41-60,62-139
+  s_dd98296692a956::t_b23d09d6510385 1,36-40
+  s_dd98296692a956::t_c96d184855b42c 61
+frontend/src/pages/DashboardPages.tsx
+  s_dd98296692a956::t_b23d09d6510385 1,4-7,9-75,77-92,94-152,154-159,161-177
+  s_dd98296692a956::t_f7e64b6a1801cb 3,76,160
+  s_dd98296692a956::t_05e1b371853963 8,93
+  s_dd98296692a956::t_47b933d3b8f66a 153
+  s_dd98296692a956::t_cdfbc7aa34dc97 2
+frontend/src/App.tsx
+  s_dd98296692a956::t_4e791d614c9204 9,29-32
+  s_dd98296692a956::t_47b933d3b8f66a 1
+  s_dd98296692a956::t_f7e64b6a1801cb 17
+  s_dd98296692a956::t_e31292f60787fa 7,23-24,38
+  s_dd98296692a956::t_52e99b28b8939a 2-6,8,10-16,18-22,25-28,33-37,39-41
+frontend/tsconfig.json
+  s_dd98296692a956::t_aa349936ced80d 1-7
+.gitignore
+  s_dd98296692a956::t_28961b62f1914b 5-6
+frontend/src/pages/LandingPage.tsx
+  s_dd98296692a956::t_e31292f60787fa 1-2,4,7,9-10,13,15-16,19,21-28,30-33,35-43,45,49-50,52-57,60,63-65,78-81,83,87-88,90-101
+  s_dd98296692a956::t_426b8f2aba7170 3,5-6,8,11-12,14,17-18,20,29,34,44,46-48,51,58-59,61-62,66-77,82,84-86,89
+frontend/src/auth/AuthProvider.tsx
+  s_dd98296692a956::t_aa349936ced80d 1-80
+frontend/.env.example
+  s_dd98296692a956::t_38c9a43a1a8a80 1
+frontend/Dockerfile
+  s_dd98296692a956::t_11a0c2f24f0ce4 1-17
+backend/app/core/config.py
+  s_dd98296692a956::t_38c9a43a1a8a80 12
+frontend/src/main.tsx
+  s_dd98296692a956::t_aa349936ced80d 1-25
+backend/.dockerignore
+  s_dd98296692a956::t_204c656274bbc0 1-5
+frontend/.dockerignore
+  s_dd98296692a956::t_204c656274bbc0 1-4
+frontend/src/api/client.ts
+  s_dd98296692a956::t_aa349936ced80d 2,5-50,64-66
+  s_dd98296692a956::t_d35355a4ea50bf 1,3-4,51-63
+frontend/postcss.config.js
+  s_dd98296692a956::t_aa349936ced80d 1-6
+frontend/nginx.conf
+  s_dd98296692a956::t_11a0c2f24f0ce4 1-10
+frontend/vite.config.ts
+  s_dd98296692a956::t_aa349936ced80d 1-7
+compose.yaml
+  s_dd98296692a956::t_11a0c2f24f0ce4 1-42
+backend/Dockerfile
+  s_dd98296692a956::t_11a0c2f24f0ce4 1-15
+frontend/tsconfig.node.json
+  s_dd98296692a956::t_aa349936ced80d 1-19
+frontend/src/components/AppShell.tsx
+  s_dd98296692a956::t_b23d09d6510385 1,3-12,20-28,30-31,35-57
+  s_dd98296692a956::t_79a8c11de7e75f 2,13-19,32-34
+  s_dd98296692a956::t_431fca9d901d4a 29
+frontend/src/components/ui/brusha-illustration-studio-hero.tsx
+  s_dd98296692a956::t_fe1810d333e15b 1-3,5-86,88-190,192-792,794,797-798,826-830,832-1834,1836-2192,2194-2351,2357,2360-2482,2487-2800
+  s_dd98296692a956::t_76dc50e9561f80 4,87,1835
+  s_dd98296692a956::t_8ffda539819532 793,795-796,799-802,804-825,831
+  s_dd98296692a956::t_a30a919bf893c8 803,2352-2356,2358-2359,2483-2486
+  s_dd98296692a956::t_6000d3ee9887d6 191,2801
+  s_dd98296692a956::t_83e866fd070f91 2193
+frontend/src/vite-env.d.ts
+  s_dd98296692a956::t_cdfbc7aa34dc97 1
+frontend/src/styles.css
+  s_dd98296692a956::t_52e99b28b8939a 2-8,11-16,24-31,34-35,38-40,43-44,46,48-51,55-56,58-69,71-79,81-83,85-101,103-110,112,114-115,117-118,120-131,135-138,142-148,150-157,159-165,168-171,174,177,179,182-186,188-190,192-196,198-199,204-215,217-218,220-228,230-236,238-247,249-252,254-255,257-264,266-270,276-286,288,290-305,308-309,311-332,348-352,413
+  s_dd98296692a956::t_7b5a71d151500f 200-203,353-412
+  s_dd98296692a956::t_4f4543bb84bf00 84,102,116,119
+  s_dd98296692a956::t_efa66a440c8096 175,180,248,289,310
+  s_dd98296692a956::t_2fa73a92232424 36-37,41-42,45,52,133-134,265,271-275,287,306-307,333-347
+  s_dd98296692a956::t_e1e76270d0ba54 414-415,417,419-420,423,441,444-445,447-448,456-457
+  s_dd98296692a956::t_f0089e36b949ee 111,113,139,141,166,173,178,219,256
+  s_dd98296692a956::t_28961b62f1914b 229
+  s_dd98296692a956::t_594b43e7e9d7e8 47,80,158,176,181,216,237
+  s_dd98296692a956::t_e3c49371999370 424-426,428-433,435,437-438,449-455
+  s_dd98296692a956::t_df0ef5b5cf34fd 1,9-10,17-23,32-33,70
+  s_dd98296692a956::t_eb7f718a2a06c1 418,422,446
+  s_dd98296692a956::t_6aa978b0308ad6 53-54,57,132,140,149,167,172,187,191,197,253,416,421,427,434,436,439-440,442-443
+frontend/tsconfig.app.json
+  s_dd98296692a956::t_aa349936ced80d 1-23
+docs/STITCH_UI_BRIEF.md
+  s_dd98296692a956::t_01eac8c0b71a64 1-187
+backend/app/main.py
+  s_dd98296692a956::t_38c9a43a1a8a80 4,17-23
+frontend/tailwind.config.ts
+  s_dd98296692a956::t_df0ef5b5cf34fd 8-12,15
+  s_dd98296692a956::t_aa349936ced80d 1-7,13-14,16-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "ad3973c456608426fe84f32c5ff7696b97e2e399",
+  "branch": "feat/phase-6-frontend-auth-foundation",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:748cbe266d93751abc69e99ac46e7fd5e1efb4015a49aa0a2486de089c0311c8",
+      "total_additions": 4947,
+      "total_deletions": 284,
+      "accepted_lines": 4714,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:748cbe266d93751abc69e99ac46e7fd5e1efb4015a49aa0a2486de089c0311c8",
+      "stats": {
+        "total_additions": 4947,
+        "total_deletions": 284,
+        "accepted_lines": 4714,
+        "overriden_lines": 0,
+        "files": {
+          ".gitignore": {
+            "total_additions": 2,
+            "total_deletions": 0,
+            "accepted_lines": 6,
+            "overriden_lines": 0
+          },
+          "backend/.dockerignore": {
+            "total_additions": 5,
+            "total_deletions": 0,
+            "accepted_lines": 5,
+            "overriden_lines": 0
+          },
+          "backend/Dockerfile": {
+            "total_additions": 15,
+            "total_deletions": 0,
+            "accepted_lines": 15,
+            "overriden_lines": 0
+          },
+          "backend/app/core/config.py": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          "backend/app/main.py": {
+            "total_additions": 8,
+            "total_deletions": 0,
+            "accepted_lines": 39,
+            "overriden_lines": 0
+          },
+          "compose.yaml": {
+            "total_additions": 42,
+            "total_deletions": 0,
+            "accepted_lines": 42,
+            "overriden_lines": 0
+          },
+          "docs/STITCH_UI_BRIEF.md": {
+            "total_additions": 187,
+            "total_deletions": 0,
+            "accepted_lines": 187,
+            "overriden_lines": 0
+          },
+          "frontend/.dockerignore": {
+            "total_additions": 4,
+            "total_deletions": 0,
+            "accepted_lines": 4,
+            "overriden_lines": 0
+          },
+          "frontend/.env.example": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "frontend/Dockerfile": {
+            "total_additions": 17,
+            "total_deletions": 0,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          "frontend/index.html": {
+            "total_additions": 14,
+            "total_deletions": 0,
+            "accepted_lines": 14,
+            "overriden_lines": 0
+          },
+          "frontend/nginx.conf": {
+            "total_additions": 10,
+            "total_deletions": 0,
+            "accepted_lines": 10,
+            "overriden_lines": 0
+          },
+          "frontend/package.json": {
+            "total_additions": 35,
+            "total_deletions": 0,
+            "accepted_lines": 35,
+            "overriden_lines": 0
+          },
+          "frontend/postcss.config.js": {
+            "total_additions": 6,
+            "total_deletions": 0,
+            "accepted_lines": 6,
+            "overriden_lines": 0
+          },
+          "frontend/src/App.tsx": {
+            "total_additions": 50,
+            "total_deletions": 9,
+            "accepted_lines": 41,
+            "overriden_lines": 0
+          },
+          "frontend/src/api/client.ts": {
+            "total_additions": 67,
+            "total_deletions": 1,
+            "accepted_lines": 66,
+            "overriden_lines": 0
+          },
+          "frontend/src/api/types.ts": {
+            "total_additions": 111,
+            "total_deletions": 0,
+            "accepted_lines": 111,
+            "overriden_lines": 0
+          },
+          "frontend/src/auth/AuthProvider.tsx": {
+            "total_additions": 80,
+            "total_deletions": 0,
+            "accepted_lines": 80,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/AppShell.tsx": {
+            "total_additions": 63,
+            "total_deletions": 6,
+            "accepted_lines": 57,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/TrainingIllustration.tsx": {
+            "total_additions": 49,
+            "total_deletions": 0,
+            "accepted_lines": 49,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/ui.tsx": {
+            "total_additions": 66,
+            "total_deletions": 9,
+            "accepted_lines": 57,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/ui/brusha-illustration-studio-hero.tsx": {
+            "total_additions": 2878,
+            "total_deletions": 77,
+            "accepted_lines": 2801,
+            "overriden_lines": 0
+          },
+          "frontend/src/main.tsx": {
+            "total_additions": 25,
+            "total_deletions": 0,
+            "accepted_lines": 25,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/AdminPages.tsx": {
+            "total_additions": 80,
+            "total_deletions": 3,
+            "accepted_lines": 77,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/DashboardPages.tsx": {
+            "total_additions": 184,
+            "total_deletions": 7,
+            "accepted_lines": 177,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/LandingPage.tsx": {
+            "total_additions": 130,
+            "total_deletions": 29,
+            "accepted_lines": 101,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/LoginPage.tsx": {
+            "total_additions": 153,
+            "total_deletions": 14,
+            "accepted_lines": 139,
+            "overriden_lines": 0
+          },
+          "frontend/src/styles.css": {
+            "total_additions": 573,
+            "total_deletions": 116,
+            "accepted_lines": 457,
+            "overriden_lines": 0
+          },
+          "frontend/src/vite-env.d.ts": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "frontend/tailwind.config.ts": {
+            "total_additions": 34,
+            "total_deletions": 13,
+            "accepted_lines": 21,
+            "overriden_lines": 0
+          },
+          "frontend/tsconfig.app.json": {
+            "total_additions": 23,
+            "total_deletions": 0,
+            "accepted_lines": 23,
+            "overriden_lines": 0
+          },
+          "frontend/tsconfig.json": {
+            "total_additions": 7,
+            "total_deletions": 0,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          },
+          "frontend/tsconfig.node.json": {
+            "total_additions": 19,
+            "total_deletions": 0,
+            "accepted_lines": 19,
+            "overriden_lines": 0
+          },
+          "frontend/vite.config.ts": {
+            "total_additions": 7,
+            "total_deletions": 0,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
