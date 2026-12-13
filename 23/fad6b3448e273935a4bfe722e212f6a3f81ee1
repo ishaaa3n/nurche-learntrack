@@ -1,0 +1,94 @@
+backend/pytest.ini
+  s_dd98296692a956::t_29cd21bb510d1d 1-3
+backend/tests/conftest.py
+  s_dd98296692a956::t_dcf874a8bc30eb 25,32-38,48,50-54
+  s_dd98296692a956::t_cf25e161b483b0 39
+  s_dd98296692a956::t_cefee485efb68e 70,76,82
+  s_dd98296692a956::t_29cd21bb510d1d 1-24,26-31,40-47,49,55-69,71-75,77-81,83-141
+backend/requirements-dev.txt
+  s_dd98296692a956::t_9e56a190078222 1-3
+backend/tests/test_workflows.py
+  s_dd98296692a956::t_9e56a190078222 28
+  s_dd98296692a956::t_cefee485efb68e 14,22
+  s_dd98296692a956::t_cf25e161b483b0 9-11
+  s_dd98296692a956::t_29cd21bb510d1d 1-8,12-13,15,17-21,23-27,29-134
+  s_dd98296692a956::t_a449d574cae2f2 16
+backend/app/services/completion_service.py
+  s_dd98296692a956::t_cefee485efb68e 79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "23fad6b3448e273935a4bfe722e212f6a3f81ee1",
+  "branch": "test/phase-11-backend-workflow-tests",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:18e47c8cd34b81be8deb71c04f02acaa7fddb4a10b6defb4b43f8cd1a4562327",
+      "total_additions": 300,
+      "total_deletions": 18,
+      "accepted_lines": 371,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:18e47c8cd34b81be8deb71c04f02acaa7fddb4a10b6defb4b43f8cd1a4562327",
+      "stats": {
+        "total_additions": 300,
+        "total_deletions": 18,
+        "accepted_lines": 371,
+        "overriden_lines": 0,
+        "files": {
+          "backend/app/services/completion_service.py": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 80,
+            "overriden_lines": 0
+          },
+          "backend/pytest.ini": {
+            "total_additions": 3,
+            "total_deletions": 0,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "backend/requirements-dev.txt": {
+            "total_additions": 3,
+            "total_deletions": 0,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "backend/requirements.txt": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 10,
+            "overriden_lines": 0
+          },
+          "backend/tests/conftest.py": {
+            "total_additions": 150,
+            "total_deletions": 9,
+            "accepted_lines": 141,
+            "overriden_lines": 0
+          },
+          "backend/tests/test_workflows.py": {
+            "total_additions": 141,
+            "total_deletions": 7,
+            "accepted_lines": 134,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
