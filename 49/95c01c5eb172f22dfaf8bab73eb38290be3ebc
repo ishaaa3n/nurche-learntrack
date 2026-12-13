@@ -1,0 +1,277 @@
+backend/app/models/assignment_lesson_progress.py
+  s_dd98296692a956::t_3f5fb148209f4f 1-24
+backend/app/models/module_question.py
+  s_dd98296692a956::t_7129a9c6664a3b 1-22
+backend/app/services/module_service.py
+  s_dd98296692a956::t_ddc4aca6631e6f 8,33-42,50-57
+  s_dd98296692a956::t_a57c22f367a4cc 43-49
+frontend/src/pages/AdminPages.tsx
+  s_dd98296692a956::t_c27b7be4367360 8,48
+  s_dd98296692a956::t_4681e65d24a915 72
+frontend/src/App.tsx
+  s_dd98296692a956::t_8b4d731e8bc86b 10,38-39
+frontend/src/pages/DashboardPages.tsx
+  s_dd98296692a956::t_6cf23fecabf148 155
+backend/app/models/module_assignment.py
+  s_dd98296692a956::t_f43cbbefcc4e77 44-49
+backend/alembic/versions/0002_structured_training_modules.py
+  s_dd98296692a956::t_4720c51bd20c30 1-93
+backend/app/schemas/progress.py
+  s_dd98296692a956::t_55e7d42d926709 4,31-32,42-46
+  s_dd98296692a956::t_bc9160bb0e7bc6 7,17-30,47-48,56,58-60,74-87
+  s_dd98296692a956::t_8add937ede1e5b 49-55,57,61,88
+  s_dd98296692a956::t_f31bce0a9d2b80 136-139
+backend/app/models/quiz_attempt.py
+  s_dd98296692a956::t_1e99749bb6679a 1-22
+frontend/src/components/AppShell.tsx
+  s_dd98296692a956::t_c717789a765d48 36
+  s_dd98296692a956::t_0f75eeafa06b99 20-23
+backend/app/models/module_lesson.py
+  s_dd98296692a956::t_59982ad2dbd1b1 1-23
+backend/app/models/module_resource.py
+  s_dd98296692a956::t_2553a4e500d1b1 1-22
+frontend/src/api/types.ts
+  s_dd98296692a956::t_d56bf8510aa9ba 148-149
+  s_dd98296692a956::t_b574919f16b534 183-186
+  s_dd98296692a956::t_d7a263d9b18a9f 41-107,113,116-117,119-120
+  s_dd98296692a956::t_015f3deeb2f589 121
+backend/app/repositories/progress_repository.py
+  s_dd98296692a956::t_eeced8e060fafd 157-160
+  s_dd98296692a956::t_b75f566c1fd766 11,32,49
+  s_dd98296692a956::t_7a0cb748124340 30-31,33,47-48,50
+backend/app/schemas/module.py
+  s_dd98296692a956::t_c79e1f06b26ba3 6,14-15
+  s_dd98296692a956::t_b3324cd84eba9f 4-5,11-13,16-18,21-56,59-62,71-75,103-107
+  s_dd98296692a956::t_41b27a421f6ff1 19-20,57-58
+backend/app/models/training_module.py
+  s_dd98296692a956::t_2f2fb84ec32765 25-27,37-42
+backend/app/services/learning_service.py
+  s_dd98296692a956::t_88a7d0c1a1e626 39-41
+  s_dd98296692a956::t_01c910a1b01183 9,31
+  s_dd98296692a956::t_1662884b5a93e9 1-8,10-30,32-38,42-89
+backend/app/api/v1/teacher_training.py
+  s_dd98296692a956::t_85723b332d002b 10,12,54-74
+frontend/src/api/client.ts
+  s_dd98296692a956::t_f5326a2ef07e0a 1,57,66-70
+frontend/src/pages/TeacherTrainingPages.tsx
+  s_dd98296692a956::t_dfb8b91bb403dc 8
+  s_dd98296692a956::t_5a0732efb95bc9 1-7,9-99
+frontend/src/styles.css
+  s_dd98296692a956::t_5ca20620a60a09 407-507,514-519
+backend/app/services/progress_service.py
+  s_dd98296692a956::t_590d80df2494f9 127,147-150
+  s_dd98296692a956::t_ed1ad7a37820b1 17,19,21,47-79,95-97,99-101,119-122
+  s_dd98296692a956::t_cb487702a562a9 98,102-118
+backend/app/models/__init__.py
+  s_dd98296692a956::t_8eaa0c407530cf 1,5-8,15,19-22
+backend/app/repositories/module_repository.py
+  s_dd98296692a956::t_3bf6b8355ba8f7 6,17,35
+  s_dd98296692a956::t_feff83c788bd7f 4,14-16,18-22,32-34,36-39
+backend/app/services/completion_service.py
+  s_dd98296692a956::t_5426dcc1a8adae 48-51,55
+  s_dd98296692a956::t_5bed5f9736eb11 52-54
+frontend/src/components/ModuleAuthoringForm.tsx
+  s_dd98296692a956::t_2e1de56a6ad864 1-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "4995c01c5eb172f22dfaf8bab73eb38290be3ebc",
+  "branch": "feat/phase-7-structured-training-modules",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:13e3c56ee663140718e9dddbdd9d8f02c6df9e4622a703993fbb72c9f0d18db9",
+      "total_additions": 1061,
+      "total_deletions": 61,
+      "accepted_lines": 1882,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:13e3c56ee663140718e9dddbdd9d8f02c6df9e4622a703993fbb72c9f0d18db9",
+      "stats": {
+        "total_additions": 1061,
+        "total_deletions": 61,
+        "accepted_lines": 1882,
+        "overriden_lines": 0,
+        "files": {
+          "backend/alembic/versions/0002_structured_training_modules.py": {
+            "total_additions": 93,
+            "total_deletions": 0,
+            "accepted_lines": 93,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/teacher_training.py": {
+            "total_additions": 23,
+            "total_deletions": 1,
+            "accepted_lines": 85,
+            "overriden_lines": 0
+          },
+          "backend/app/models/__init__.py": {
+            "total_additions": 10,
+            "total_deletions": 0,
+            "accepted_lines": 27,
+            "overriden_lines": 0
+          },
+          "backend/app/models/assignment_lesson_progress.py": {
+            "total_additions": 24,
+            "total_deletions": 0,
+            "accepted_lines": 24,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_assignment.py": {
+            "total_additions": 6,
+            "total_deletions": 0,
+            "accepted_lines": 49,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_lesson.py": {
+            "total_additions": 23,
+            "total_deletions": 0,
+            "accepted_lines": 23,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_question.py": {
+            "total_additions": 22,
+            "total_deletions": 0,
+            "accepted_lines": 22,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_resource.py": {
+            "total_additions": 22,
+            "total_deletions": 0,
+            "accepted_lines": 22,
+            "overriden_lines": 0
+          },
+          "backend/app/models/quiz_attempt.py": {
+            "total_additions": 22,
+            "total_deletions": 0,
+            "accepted_lines": 22,
+            "overriden_lines": 0
+          },
+          "backend/app/models/training_module.py": {
+            "total_additions": 9,
+            "total_deletions": 0,
+            "accepted_lines": 42,
+            "overriden_lines": 0
+          },
+          "backend/app/repositories/module_repository.py": {
+            "total_additions": 21,
+            "total_deletions": 6,
+            "accepted_lines": 56,
+            "overriden_lines": 0
+          },
+          "backend/app/repositories/progress_repository.py": {
+            "total_additions": 15,
+            "total_deletions": 2,
+            "accepted_lines": 209,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/module.py": {
+            "total_additions": 68,
+            "total_deletions": 4,
+            "accepted_lines": 114,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/progress.py": {
+            "total_additions": 82,
+            "total_deletions": 26,
+            "accepted_lines": 162,
+            "overriden_lines": 0
+          },
+          "backend/app/services/completion_service.py": {
+            "total_additions": 10,
+            "total_deletions": 2,
+            "accepted_lines": 71,
+            "overriden_lines": 0
+          },
+          "backend/app/services/learning_service.py": {
+            "total_additions": 91,
+            "total_deletions": 2,
+            "accepted_lines": 89,
+            "overriden_lines": 0
+          },
+          "backend/app/services/module_service.py": {
+            "total_additions": 27,
+            "total_deletions": 3,
+            "accepted_lines": 81,
+            "overriden_lines": 0
+          },
+          "backend/app/services/progress_service.py": {
+            "total_additions": 69,
+            "total_deletions": 0,
+            "accepted_lines": 270,
+            "overriden_lines": 0
+          },
+          "frontend/src/App.tsx": {
+            "total_additions": 3,
+            "total_deletions": 0,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "frontend/src/api/client.ts": {
+            "total_additions": 7,
+            "total_deletions": 2,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          },
+          "frontend/src/api/types.ts": {
+            "total_additions": 80,
+            "total_deletions": 4,
+            "accepted_lines": 79,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/AppShell.tsx": {
+            "total_additions": 6,
+            "total_deletions": 2,
+            "accepted_lines": 5,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/ModuleAuthoringForm.tsx": {
+            "total_additions": 117,
+            "total_deletions": 0,
+            "accepted_lines": 117,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/AdminPages.tsx": {
+            "total_additions": 3,
+            "total_deletions": 6,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/DashboardPages.tsx": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/TeacherTrainingPages.tsx": {
+            "total_additions": 100,
+            "total_deletions": 1,
+            "accepted_lines": 99,
+            "overriden_lines": 0
+          },
+          "frontend/src/styles.css": {
+            "total_additions": 107,
+            "total_deletions": 0,
+            "accepted_lines": 107,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
