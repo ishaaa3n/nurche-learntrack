@@ -1,0 +1,359 @@
+backend/app/api/v1/h5p_content.py
+  s_dd98296692a956::t_8987891ecd6626 1-18
+frontend/package.json
+  s_dd98296692a956::t_c529a7d0f0ee29 17
+  s_dd98296692a956::t_ddd90c5a286574 13
+backend/alembic/versions/0004_h5p_activities.py
+  s_dd98296692a956::t_c4271925c372a7 1-37
+frontend/src/App.tsx
+  s_dd98296692a956::t_8bb407de649e75 10,40
+  s_dd98296692a956::t_e6952caeb570d5 39
+frontend/src/pages/TeacherTrainingPages.tsx
+  s_dd98296692a956::t_f90320414e778a 43-59,62-109
+  s_dd98296692a956::t_aa8b99f6e7fccf 158,227,262
+  s_dd98296692a956::t_aa886a94bef887 5-9
+  s_dd98296692a956::t_e0f46eeb3b74c0 60-61
+  s_dd98296692a956::t_5dfd926dffb47a 147-153,157,161,163,167,173-180,182,185-192,195,197-199,203,205,211-214,216-226,228-229,231-243,245-248,250-261,263-274
+  s_dd98296692a956::t_9e60d254a43105 3
+  s_dd98296692a956::t_2b7f8ab8f49033 2,129-131,134,138,140
+backend/app/models/__init__.py
+  s_dd98296692a956::t_d77cc6a383a33b 4,19
+frontend/src/api/client.ts
+  s_dd98296692a956::t_50b4182b0fce8d 1,79-80
+  s_dd98296692a956::t_44762a4af223bb 17-20,86-87,98-99
+  s_dd98296692a956::t_8de4e1fd9f85e9 81-82
+frontend/src/components/ModuleAuthoringForm.tsx
+  s_dd98296692a956::t_a81dc518b04f50 3,8-9,27,45,51,56-57,61-62,141,145,161,179
+  s_dd98296692a956::t_3ff2eb5dac8dba 48,180
+  s_dd98296692a956::t_8ed01eb5502c73 20-21,23,46,92-93
+  s_dd98296692a956::t_042ddecf501a8f 2
+  s_dd98296692a956::t_a35abb5f0bec02 1,18-19,34-41,53-54,65-72,74-79,81-85,88,90,96-116,120-139,162,170-175,181-183,189-191,193-195,197,199,215-220,222-223,225,227-232,234-237,239-242,244-245
+  s_dd98296692a956::t_09b9cdebc04249 16,22,42,58-60
+  s_dd98296692a956::t_b567edab3a9be5 196
+  s_dd98296692a956::t_1dd8828bdea939 184-187
+  s_dd98296692a956::t_c7d147041ed839 17,211
+  s_dd98296692a956::t_e7d33efa95c3c3 86,94-95,144,166-168
+  s_dd98296692a956::t_b639be39d90f94 202-207,210,213-214,224
+  s_dd98296692a956::t_95f0a3e45a7a4f 200,208-209,212
+  s_dd98296692a956::t_53dc521c8e2cd9 152,165,169
+  s_dd98296692a956::t_4ee73c83f9df33 226,233,238,243
+  s_dd98296692a956::t_08236f7f2c0c31 201,221
+  s_dd98296692a956::t_8bc868f0a13aaa 5,55
+  s_dd98296692a956::t_41edd587152db7 188
+frontend/src/components/AppShell.tsx
+  s_dd98296692a956::t_a3edcc1e436404 2,18
+  s_dd98296692a956::t_927d7f9c44fde9 3,27,29,56
+backend/app/schemas/progress.py
+  s_dd98296692a956::t_77727cc500eb3c 4,65
+  s_dd98296692a956::t_e2293ceb0f6273 64,67-71,87
+  s_dd98296692a956::t_d77cc6a383a33b 86,90-93
+  s_dd98296692a956::t_c4271925c372a7 158-160
+backend/app/services/h5p_service.py
+  s_dd98296692a956::t_a20c8cdbb91ec2 3,95-102
+  s_dd98296692a956::t_f372adfe3493c8 4,60,62,119-123
+  s_dd98296692a956::t_6e32d55d95e6b4 44-45,53,105
+  s_dd98296692a956::t_c368990fb08069 1-2,5-15,17-43,46-52,59,61,63-94,103-104,106-118,124-145,150-199
+  s_dd98296692a956::t_ca132099d7c652 54-58
+  s_dd98296692a956::t_72efea301a1598 16,146-149
+frontend/nginx.conf
+  s_dd98296692a956::t_dd56988fdfffed 7-15
+backend/app/models/module_assignment.py
+  s_dd98296692a956::t_d77cc6a383a33b 50-52
+backend/app/models/h5p_activity_attempt.py
+  s_dd98296692a956::t_d77cc6a383a33b 1-28
+frontend/src/components/ui/interfaces-select.tsx
+  s_dd98296692a956::t_0ee378cd1f789e 1-56
+frontend/src/styles.css
+  s_dd98296692a956::t_4cd652162a782b 137-138,157,356-359,544-545,553,558,560,565-568,610-612,623,627-628,633-637
+  s_dd98296692a956::t_aef4d375359db3 602-607
+  s_dd98296692a956::t_a15743d5e9d6e4 543,550,554-555,561-563,615-617,619,621-622,624-626,639
+  s_dd98296692a956::t_3bf4abc1257a5c 503
+  s_dd98296692a956::t_bf54036f75ec3f 500-502
+  s_dd98296692a956::t_c292b8bfa0afa5 814,818,820,825,827,831,833,837-839,843-845,847,849,855-856,860,864-869,874,876-877,882-884,887-888,891-893,896,898-900,902,907,910,913,919,922
+  s_dd98296692a956::t_3d461956fa3ae1 879,949
+  s_dd98296692a956::t_3ea67209fad0cb 410,448
+  s_dd98296692a956::t_fb44fc7331b2c9 454
+  s_dd98296692a956::t_542d1e20dcb827 451-453
+  s_dd98296692a956::t_c688fbb53d8d46 509,564,618,620
+  s_dd98296692a956::t_00561c9569ebb4 583
+  s_dd98296692a956::t_349ee52da45fd5 811-813,815-817,819,821-824,828-830,832,834-836,840-842,846,848,850-854,857-859,861-863,870-873,875,878,880-881,885-886,889-890,894-895,908,915,920-921,923-931,933-948,950-955
+  s_dd98296692a956::t_c1193ed284ba36 916-918,932
+  s_dd98296692a956::t_4a1f378f55f6b8 367
+  s_dd98296692a956::t_fea5c25d9eac93 547-549,551-552,556-557,559,572,613-614,638
+  s_dd98296692a956::t_85744ebf71d67a 629
+  s_dd98296692a956::t_5e2dd01d20f094 826
+  s_dd98296692a956::t_825630205fc80b 435
+  s_dd98296692a956::t_cc3e2e4be8d599 483,569-570,577-578
+  s_dd98296692a956::t_cea4bbb8bd569e 477,792,794-796,809
+  s_dd98296692a956::t_97fc0a363ea314 504-506,510-514,630-632
+  s_dd98296692a956::t_46fcec5cffadc9 546,648
+  s_dd98296692a956::t_042ddecf501a8f 369-370,415-416,575-576,579-582,584-601,608-609
+  s_dd98296692a956::t_33029873319cee 515-542
+  s_dd98296692a956::t_78a2e1020de51f 793,797-808,810
+  s_dd98296692a956::t_91cef43cda74cb 401,404-405,408-409,411-414,418,420-421,424-425,428-433,439,441-442,450,462,465-466
+  s_dd98296692a956::t_b46d657ae5f3d3 400,402-403,406-407,417,419,422,426-427,434,436-438,440,443-447,449,455-461,463-464,467
+  s_dd98296692a956::t_09684997654369 571,573-574
+  s_dd98296692a956::t_b12f3d4826836d 897,901,903-906,909,911-912,914
+backend/app/services/learning_service.py
+  s_dd98296692a956::t_c4271925c372a7 25-34
+backend/app/services/module_service.py
+  s_dd98296692a956::t_61624f787d2ec9 7-8,66-67,70-72,75-78,80-87,91-115,117-126,129-132,134-143,147,149
+  s_dd98296692a956::t_e03dc73eb9e7ab 155-156,161-162,164-175
+  s_dd98296692a956::t_7431c9eb758c70 73-74,79,88-90,116,127-128,133,144-146,148
+frontend/src/pages/AdminPages.tsx
+  s_dd98296692a956::t_649f31e6af5da0 76
+  s_dd98296692a956::t_cc3e2e4be8d599 373
+  s_dd98296692a956::t_9397af58f8f889 374
+  s_dd98296692a956::t_5d575ed07e00c0 387-388,390-397,399-406
+  s_dd98296692a956::t_c1d0dc4ac4c7c7 149
+  s_dd98296692a956::t_e8fb3fe5c147ee 306,316,333
+  s_dd98296692a956::t_c68cd445480cea 300-302,304-305,307,309,311-315,317,322-323,329,332
+  s_dd98296692a956::t_60572701f8cadb 336-337,339-357
+  s_dd98296692a956::t_042ddecf501a8f 2
+  s_dd98296692a956::t_5fd462510f44cf 3,286
+  s_dd98296692a956::t_29dd2f4890a409 44,55,58-60,74
+  s_dd98296692a956::t_772d8d726f0503 9,103-106,123-124,128-148,150-168,212-215,218-220
+  s_dd98296692a956::t_e6782022b30cc2 270-285
+  s_dd98296692a956::t_927d7f9c44fde9 298,363
+  s_dd98296692a956::t_b55b5e78151df5 8,71-72,308
+  s_dd98296692a956::t_26d2dcae058445 221
+  s_dd98296692a956::t_2c1e0eda2a830a 37-39
+  s_dd98296692a956::t_ae63461f936b7a 113,115-116,125-127,182-193,196-198,201-209,263-269,287-295
+  s_dd98296692a956::t_a92c1360dbae33 310,338,360
+  s_dd98296692a956::t_5be9db305f5310 108-111,118,169-180,228,230,236-238,258,260
+  s_dd98296692a956::t_ea873d7015280e 10,26-36,40
+  s_dd98296692a956::t_162c030d032456 112,224-227,229,231-235,239-257,259,261,358-359,361-362
+  s_dd98296692a956::t_45722665550bd5 328
+  s_dd98296692a956::t_22fa59e08c7a10 368-369,377-380
+  s_dd98296692a956::t_e09511504d40c6 99-102,107,114,117,119-122,181,194-195,199-200,210-211,216-217,222-223,262,296-297,299,303,318-321,324-327,330-331,334-335
+backend/app/models/module_resource.py
+  s_dd98296692a956::t_d77cc6a383a33b 33
+backend/app/schemas/module.py
+  s_dd98296692a956::t_d77cc6a383a33b 13,23
+  s_dd98296692a956::t_e4a3df3a1c1a32 63-75,106-110
+backend/app/services/progress_service.py
+  s_dd98296692a956::t_c4271925c372a7 14,127-137,166-175
+frontend/src/api/types.ts
+  s_dd98296692a956::t_a2f5aabb17b665 98-99,105
+  s_dd98296692a956::t_675c90778b1bc7 106
+  s_dd98296692a956::t_44762a4af223bb 53,127-142,208-210
+backend/app/api/v1/teacher_training.py
+  s_dd98296692a956::t_8987891ecd6626 10,14,66-86
+frontend/src/types/h5p-standalone.d.ts
+  s_dd98296692a956::t_aa886a94bef887 1-18
+backend/app/api/v1/modules.py
+  s_dd98296692a956::t_8987891ecd6626 43-58
+  s_dd98296692a956::t_ed9123eb731a63 101-120
+backend/app/main.py
+  s_dd98296692a956::t_8987891ecd6626 12,31
+backend/app/services/completion_service.py
+  s_dd98296692a956::t_dc23b202a1eb5d 52-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.0.0",
+  "base_commit_sha": "7de8a6291036f6f320604d1cef0b6e02fb45a654",
+  "branch": "feat/phase-10-module-management",
+  "prompts": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:fbd6fa973e63803fdcb5fd4ee398cc8e7cedded6c7294b74560b3cdd1f4fb5be",
+      "total_additions": 1109,
+      "total_deletions": 344,
+      "accepted_lines": 2893,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_dd98296692a956": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bb2-fcee-7da0-8674-6ca3ceee33f5",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ishan <ishandesale2004@gmail.com>",
+      "messages_url": "cas:fbd6fa973e63803fdcb5fd4ee398cc8e7cedded6c7294b74560b3cdd1f4fb5be",
+      "stats": {
+        "total_additions": 1109,
+        "total_deletions": 344,
+        "accepted_lines": 2893,
+        "overriden_lines": 0,
+        "files": {
+          "backend/alembic/versions/0004_h5p_activities.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 37,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/h5p_content.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 18,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/modules.py": {
+            "total_additions": 20,
+            "total_deletions": 0,
+            "accepted_lines": 128,
+            "overriden_lines": 0
+          },
+          "backend/app/api/v1/teacher_training.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 88,
+            "overriden_lines": 0
+          },
+          "backend/app/main.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 39,
+            "overriden_lines": 0
+          },
+          "backend/app/models/__init__.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 28,
+            "overriden_lines": 0
+          },
+          "backend/app/models/h5p_activity_attempt.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 28,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_assignment.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 46,
+            "overriden_lines": 0
+          },
+          "backend/app/models/module_resource.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/module.py": {
+            "total_additions": 18,
+            "total_deletions": 0,
+            "accepted_lines": 139,
+            "overriden_lines": 0
+          },
+          "backend/app/schemas/progress.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 140,
+            "overriden_lines": 0
+          },
+          "backend/app/services/completion_service.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 72,
+            "overriden_lines": 0
+          },
+          "backend/app/services/h5p_service.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 199,
+            "overriden_lines": 0
+          },
+          "backend/app/services/learning_service.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 10,
+            "overriden_lines": 0
+          },
+          "backend/app/services/module_service.py": {
+            "total_additions": 110,
+            "total_deletions": 16,
+            "accepted_lines": 175,
+            "overriden_lines": 0
+          },
+          "backend/app/services/progress_service.py": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 280,
+            "overriden_lines": 0
+          },
+          "frontend/nginx.conf": {
+            "total_additions": 9,
+            "total_deletions": 0,
+            "accepted_lines": 9,
+            "overriden_lines": 0
+          },
+          "frontend/package.json": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "frontend/src/App.tsx": {
+            "total_additions": 4,
+            "total_deletions": 3,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "frontend/src/api/client.ts": {
+            "total_additions": 2,
+            "total_deletions": 0,
+            "accepted_lines": 21,
+            "overriden_lines": 0
+          },
+          "frontend/src/api/types.ts": {
+            "total_additions": 3,
+            "total_deletions": 3,
+            "accepted_lines": 42,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/AppShell.tsx": {
+            "total_additions": 6,
+            "total_deletions": 4,
+            "accepted_lines": 6,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/ModuleAuthoringForm.tsx": {
+            "total_additions": 90,
+            "total_deletions": 49,
+            "accepted_lines": 248,
+            "overriden_lines": 0
+          },
+          "frontend/src/components/ui/interfaces-select.tsx": {
+            "total_additions": 56,
+            "total_deletions": 0,
+            "accepted_lines": 56,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/AdminPages.tsx": {
+            "total_additions": 285,
+            "total_deletions": 81,
+            "accepted_lines": 345,
+            "overriden_lines": 0
+          },
+          "frontend/src/pages/TeacherTrainingPages.tsx": {
+            "total_additions": 146,
+            "total_deletions": 69,
+            "accepted_lines": 222,
+            "overriden_lines": 0
+          },
+          "frontend/src/styles.css": {
+            "total_additions": 359,
+            "total_deletions": 119,
+            "accepted_lines": 492,
+            "overriden_lines": 0
+          },
+          "frontend/src/types/h5p-standalone.d.ts": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 18,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
