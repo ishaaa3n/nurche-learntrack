@@ -41,3 +41,9 @@ class ModuleAssignment(Base):
     assigner: Mapped["User"] = relationship(back_populates="assignments_created", foreign_keys=[assigned_by])
     module: Mapped["TrainingModule"] = relationship(back_populates="assignments")
     completion_records: Mapped[list["CompletionRecord"]] = relationship(back_populates="assignment")
+    lesson_progress: Mapped[list["AssignmentLessonProgress"]] = relationship(
+        back_populates="assignment", cascade="all, delete-orphan"
+    )
+    quiz_attempts: Mapped[list["QuizAttempt"]] = relationship(
+        back_populates="assignment", cascade="all, delete-orphan", order_by="QuizAttempt.submitted_at"
+    )

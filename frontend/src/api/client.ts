@@ -1,4 +1,4 @@
-import type { AdminAssignment, AdminDashboardData, AdminProgressItem, AuthToken, ModuleRecord, TeacherAssignment, TeacherProgressData, TeacherRecord, User } from "./types";
+import type { AdminAssignment, AdminDashboardData, AdminProgressItem, AuthToken, ModuleCreatePayload, ModuleRecord, QuizAttempt, TeacherAssignment, TeacherProgressData, TeacherRecord, User } from "./types";
 
 interface Page<T> { items: T[]; total: number; offset: number; limit: number }
 
@@ -54,7 +54,7 @@ export const api = {
   updateTeacher: (token: string, id: string, data: { is_active: boolean }) =>
     request<TeacherRecord>(`/teachers/${id}`, { method: "PATCH", token, body: data }),
   modules: (token: string, includeArchived = false) => request<Page<ModuleRecord>>(`/modules?limit=100${includeArchived ? "&include_archived=true" : ""}`, { token }),
-  createModule: (token: string, data: Omit<ModuleRecord, "id" | "created_by" | "created_at" | "updated_at" | "archived_at">) =>
+  createModule: (token: string, data: ModuleCreatePayload) =>
     request<ModuleRecord>("/modules", { method: "POST", token, body: data }),
   deleteModule: (token: string, id: string) => request<void>(`/modules/${id}`, { method: "DELETE", token }),
   assignments: (token: string) => request<Page<AdminAssignment>>("/assignments?limit=100", { token }),
@@ -63,4 +63,9 @@ export const api = {
   adminProgress: (token: string) => request<Page<AdminProgressItem>>("/admin/progress?limit=100", { token }),
   teacherProgress: (token: string) => request<TeacherProgressData>("/teacher/my-progress", { token }),
   teacherAssignments: (token: string) => request<TeacherAssignment[]>("/teacher/my-assignments", { token }),
+  teacherAssignment: (token: string, id: string) => request<TeacherAssignment>(`/teacher/my-assignments/${id}`, { token }),
+  startAssignment: (token: string, id: string) => request<TeacherAssignment>(`/teacher/assignments/${id}/start`, { method: "POST", token }),
+  completeLesson: (token: string, assignmentId: string, lessonId: string) => request<TeacherAssignment>(`/teacher/assignments/${assignmentId}/lessons/${lessonId}/complete`, { method: "POST", token }),
+  submitQuiz: (token: string, id: string, answers: Array<{ question_id: string; selected_option: number }>) => request<QuizAttempt>(`/teacher/assignments/${id}/quiz-attempts`, { method: "POST", token, body: { answers } }),
+  completeAssignment: (token: string, id: string, completion_notes: string) => request<TeacherAssignment>(`/teacher/assignments/${id}/complete`, { method: "POST", token, body: { completion_notes } }),
 };

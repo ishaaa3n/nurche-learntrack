@@ -45,6 +45,14 @@ class CompletionService:
             raise ConflictError("This assignment has been cancelled")
         if assignment.status == AssignmentStatus.COMPLETED:
             raise ConflictError("This assignment is already completed")
+        completed_lessons = {item.lesson_id for item in assignment.lesson_progress}
+        missing_lessons = [lesson for lesson in assignment.module.lessons if lesson.id not in completed_lessons]
+        if missing_lessons:
+            raise ConflictError("Complete every lesson before submitting the training notes")
+        if assignment.module.questions and (
+            not assignment.quiz_attempts or not assignment.quiz_attempts[-1].passed
+        ):
+            raise ConflictError("Pass the knowledge check before completing this training")
 
         assignment.status = AssignmentStatus.COMPLETED
         assignment.completed_at = datetime.now(timezone.utc)

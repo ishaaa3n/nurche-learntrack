@@ -22,6 +22,9 @@ class TrainingModule(Base):
         Enum(DifficultyLevel, name="difficulty_level"), nullable=False
     )
     estimated_duration: Mapped[int] = mapped_column(Integer, nullable=False)
+    passing_score: Mapped[int] = mapped_column(Integer, default=70, nullable=False)
+    practice_prompt: Mapped[str | None] = mapped_column(Text)
+    reflection_prompt: Mapped[str | None] = mapped_column(Text)
     created_by: Mapped[UUID] = mapped_column(Uuid, ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
@@ -31,3 +34,9 @@ class TrainingModule(Base):
 
     creator: Mapped["User"] = relationship(back_populates="created_modules")
     assignments: Mapped[list["ModuleAssignment"]] = relationship(back_populates="module")
+    lessons: Mapped[list["ModuleLesson"]] = relationship(
+        back_populates="module", cascade="all, delete-orphan", order_by="ModuleLesson.position"
+    )
+    questions: Mapped[list["ModuleQuestion"]] = relationship(
+        back_populates="module", cascade="all, delete-orphan", order_by="ModuleQuestion.position"
+    )

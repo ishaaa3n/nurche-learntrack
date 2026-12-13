@@ -152,6 +152,7 @@ function TeacherDashboardContent({ progress, assignments }: { progress: TeacherP
             <span>{continueAssignment ? `${continueAssignment.module.estimated_duration} min · Due ${dateLabel(continueAssignment.due_date)}` : "A steady path toward classroom readiness"}</span>
             {continueAssignment && <span className="module-state-label">{continueAssignment.status === "IN_PROGRESS" ? "In progress" : "Ready to start"}</span>}
           </div>
+          {continueAssignment && <Link className="teacher-continue-link" to={`/teacher/training/${continueAssignment.id}`}>{continueAssignment.status === "IN_PROGRESS" ? "Continue this module" : "Open this module"}<ArrowUpRight size={16} /></Link>}
         </Card>
 
         <Card className="teacher-progress-panel">

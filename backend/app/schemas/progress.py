@@ -1,9 +1,10 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.models import AssignmentStatus, DifficultyLevel
+from app.schemas.module import ModuleResourceRead
 from app.schemas.teacher import TeacherRead
 
 
@@ -11,6 +12,22 @@ class CompletionRecordRead(BaseModel):
     id: UUID
     completion_notes: str
     submitted_at: datetime
+
+
+class TeacherLessonRead(BaseModel):
+    id: UUID
+    title: str
+    content: str
+    position: int
+    resources: list[ModuleResourceRead]
+
+
+class TeacherQuestionRead(BaseModel):
+    id: UUID
+    prompt: str
+    options: list[str]
+    explanation: str
+    position: int
 
 
 class TeacherModuleRead(BaseModel):
@@ -22,6 +39,26 @@ class TeacherModuleRead(BaseModel):
     category: str
     difficulty_level: DifficultyLevel
     estimated_duration: int
+    lessons: list[TeacherLessonRead]
+    questions: list[TeacherQuestionRead]
+    passing_score: int
+    practice_prompt: str | None
+    reflection_prompt: str | None
+
+
+class QuizQuestionFeedbackRead(BaseModel):
+    question_id: UUID
+    selected_option: int
+    correct: bool
+    explanation: str
+
+
+class QuizAttemptSummaryRead(BaseModel):
+    id: UUID
+    score_percentage: int
+    passed: bool
+    submitted_at: datetime
+    feedback: list[QuizQuestionFeedbackRead]
 
 
 class TeacherAssignmentRead(BaseModel):
@@ -34,6 +71,21 @@ class TeacherAssignmentRead(BaseModel):
     completed_at: datetime | None
     overdue: bool
     completion_records: list[CompletionRecordRead]
+    completed_lesson_ids: list[UUID]
+    latest_quiz_attempt: QuizAttemptSummaryRead | None
+
+
+class QuizAnswer(BaseModel):
+    question_id: UUID
+    selected_option: int
+
+
+class QuizSubmit(BaseModel):
+    answers: list[QuizAnswer] = Field(min_length=1, max_length=30)
+
+
+class QuizAttemptRead(QuizAttemptSummaryRead):
+    pass
 
 
 class UpcomingDeadlineRead(BaseModel):
@@ -81,6 +133,10 @@ class AdminProgressItemRead(BaseModel):
     completed_at: datetime | None
     overdue: bool
     completion_records: list[CompletionRecordRead]
+    completed_lessons: int
+    total_lessons: int
+    latest_quiz_score: int | None
+    quiz_passed: bool | None
 
 
 class ModuleProgressRead(BaseModel):

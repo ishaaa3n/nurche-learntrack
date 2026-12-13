@@ -5,7 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import NotFoundError
-from app.models import ModuleAssignment, TrainingModule, User
+from app.models import ModuleAssignment, ModuleLesson, ModuleQuestion, ModuleResource, TrainingModule, User
 from app.repositories.module_repository import ModuleRepository
 from app.schemas.module import ModuleCreate, ModuleUpdate
 
@@ -30,7 +30,31 @@ class ModuleService:
         return module
 
     def create_module(self, data: ModuleCreate, admin: User) -> TrainingModule:
-        module = TrainingModule(**data.model_dump(), creator=admin)
+        values = data.model_dump(exclude={"lessons", "questions"})
+        lesson_values = data.lessons
+        question_values = data.questions
+        module = TrainingModule(**values, creator=admin)
+        for lesson_position, lesson_data in enumerate(lesson_values):
+            lesson = ModuleLesson(
+                title=lesson_data.title.strip(),
+                content=lesson_data.content.strip(),
+                position=lesson_position,
+                resources=[
+                    ModuleResource(
+                        title=resource.title.strip(),
+                        resource_type=resource.resource_type,
+                        url=str(resource.url),
+                        transcript_url=str(resource.transcript_url) if resource.transcript_url else None,
+                        position=resource_position,
+                    )
+                    for resource_position, resource in enumerate(lesson_data.resources)
+                ],
+            )
+            module.lessons.append(lesson)
+        module.questions.extend(
+            ModuleQuestion(**question.model_dump(), position=position)
+            for position, question in enumerate(question_values)
+        )
         self.session.add(module)
         self.session.commit()
         return module
