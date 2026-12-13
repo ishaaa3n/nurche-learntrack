@@ -25,10 +25,10 @@ class ProgressRepository:
         query = (
             select(ModuleAssignment)
             .options(
-                joinedload(ModuleAssignment.module),
                 selectinload(ModuleAssignment.completion_records),
                 selectinload(ModuleAssignment.lesson_progress),
                 selectinload(ModuleAssignment.quiz_attempts),
+                selectinload(ModuleAssignment.h5p_attempts),
                 selectinload(ModuleAssignment.module).selectinload(TrainingModule.lessons).selectinload(ModuleLesson.resources),
                 selectinload(ModuleAssignment.module).selectinload(TrainingModule.questions),
             )
@@ -42,10 +42,10 @@ class ProgressRepository:
         query = (
             select(ModuleAssignment)
             .options(
-                joinedload(ModuleAssignment.module),
                 selectinload(ModuleAssignment.completion_records),
                 selectinload(ModuleAssignment.lesson_progress),
                 selectinload(ModuleAssignment.quiz_attempts),
+                selectinload(ModuleAssignment.h5p_attempts),
                 selectinload(ModuleAssignment.module).selectinload(TrainingModule.lessons).selectinload(ModuleLesson.resources),
                 selectinload(ModuleAssignment.module).selectinload(TrainingModule.questions),
             )
@@ -152,11 +152,11 @@ class ProgressRepository:
             select(ModuleAssignment)
             .options(
                 joinedload(ModuleAssignment.teacher),
-                joinedload(ModuleAssignment.module),
                 selectinload(ModuleAssignment.completion_records),
                 selectinload(ModuleAssignment.lesson_progress),
                 selectinload(ModuleAssignment.quiz_attempts),
-                selectinload(ModuleAssignment.module).selectinload(TrainingModule.lessons),
+                selectinload(ModuleAssignment.h5p_attempts),
+                selectinload(ModuleAssignment.module).selectinload(TrainingModule.lessons).selectinload(ModuleLesson.resources),
                 selectinload(ModuleAssignment.module).selectinload(TrainingModule.questions),
             )
             .where(*filters)

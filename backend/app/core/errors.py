@@ -25,3 +25,8 @@ class NotFoundError(AppError):
 class ConflictError(AppError):
     status_code = 409
     code = "conflict"
+
+
+class InvalidInputError(AppError):
+    status_code = 422
+    code = "invalid_input"

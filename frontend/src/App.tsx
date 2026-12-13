@@ -7,7 +7,7 @@ import { AdminDashboardPage, TeacherDashboardPage } from "./pages/DashboardPages
 import { LandingPage } from "./pages/LandingPage";
 import { LoginPage } from "./pages/LoginPage";
 import { AdminAssignmentsPage, AdminModulesPage, AdminProgressPage, AdminTeachersPage } from "./pages/AdminPages";
-import { TeacherModulePage, TeacherTrainingListPage } from "./pages/TeacherTrainingPages";
+import { TeacherCoursePlayerPage, TeacherTrainingListPage } from "./pages/TeacherTrainingPages";
 
 function ProtectedLayout({ role }: { role: UserRole }) {
   const { user, isLoading } = useAuth();
@@ -36,7 +36,8 @@ export default function App() {
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<TeacherDashboardPage />} />
         <Route path="training" element={<TeacherTrainingListPage />} />
-        <Route path="training/:assignmentId" element={<TeacherModulePage />} />
+        <Route path="training/:assignmentId/player" element={<TeacherCoursePlayerPage />} />
+        <Route path="training/:assignmentId" element={<TeacherCoursePlayerPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

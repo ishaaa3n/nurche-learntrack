@@ -50,9 +50,12 @@ export interface TeacherModule {
 export interface ModuleResource {
   id: string;
   title: string;
-  resource_type: "VIDEO" | "PDF" | "PRESENTATION" | "LINK";
-  url: string;
+  resource_type: "VIDEO" | "PDF" | "PRESENTATION" | "LINK" | "H5P";
+  url: string | null;
   transcript_url: string | null;
+  original_filename: string | null;
+  content_type: string | null;
+  file_size: number | null;
   position: number;
 }
 
@@ -92,12 +95,14 @@ export interface ModuleCreatePayload {
   category: string;
   difficulty_level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
   estimated_duration: number;
-  lessons: Array<{ title: string; content: string; resources: Array<{ title: string; resource_type: ModuleResource["resource_type"]; url: string; transcript_url: string | null }> }>;
-  questions: Array<{ prompt: string; options: string[]; correct_option: number; explanation: string }>;
+  lessons: Array<{ id?: string; title: string; content: string; resources: Array<{ id?: string; title: string; resource_type: ModuleResource["resource_type"]; url: string; transcript_url: string | null }> }>;
+  questions: Array<{ id?: string; prompt: string; options: string[]; correct_option: number; explanation: string }>;
   passing_score: number;
   practice_prompt: string | null;
   reflection_prompt: string | null;
 }
+
+export type ModuleUpdatePayload = ModuleCreatePayload;
 
 export interface QuizAttempt {
   id: string;
@@ -119,6 +124,22 @@ export interface TeacherAssignment {
   completion_records: Array<{ id: string; completion_notes: string; submitted_at: string }>;
   completed_lesson_ids: string[];
   latest_quiz_attempt: QuizAttempt | null;
+  h5p_completed_resource_ids: string[];
+  h5p_activity_attempts: H5PActivityAttempt[];
+}
+
+export interface H5PActivityAttempt {
+  id: string;
+  resource_id: string;
+  score_percentage: number | null;
+  passed: boolean | null;
+  submitted_at: string;
+}
+
+export interface H5PLaunch {
+  resource_id: string;
+  title: string;
+  content_url: string;
 }
 
 export interface TeacherProgressData {
@@ -184,4 +205,7 @@ export interface AdminProgressItem {
   total_lessons: number;
   latest_quiz_score: number | null;
   quiz_passed: boolean | null;
+  completed_h5p_activities: number;
+  total_h5p_activities: number;
+  latest_h5p_score: number | null;
 }

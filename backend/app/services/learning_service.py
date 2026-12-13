@@ -22,6 +22,16 @@ class LearningService:
         lesson = next((item for item in assignment.module.lessons if item.id == lesson_id), None)
         if lesson is None:
             raise NotFoundError("Lesson not found in this training module")
+        required_activities = {
+            resource.id
+            for resource in lesson.resources
+            if resource.resource_type == "H5P"
+        }
+        completed_activities = {
+            attempt.resource_id for attempt in assignment.h5p_attempts if attempt.completed
+        }
+        if required_activities - completed_activities:
+            raise ConflictError("Complete the interactive H5P activity before marking this lesson complete")
         existing = next((item for item in assignment.lesson_progress if item.lesson_id == lesson_id), None)
         if existing is None:
             assignment.lesson_progress.append(AssignmentLessonProgress(lesson_id=lesson_id))

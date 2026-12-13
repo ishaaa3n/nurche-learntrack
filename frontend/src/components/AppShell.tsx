@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { BookOpen, ClipboardList, LayoutDashboard, LogOut, Menu, UsersRound, X } from "lucide-react";
-import { NavLink, Outlet } from "react-router-dom";
+import { BookOpen, ClipboardList, LayoutDashboard, LineChart, LogOut, Menu, UsersRound, X } from "lucide-react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import type { UserRole } from "../api/types";
 import { useAuth } from "../auth/AuthProvider";
 import { Button } from "./ui";
@@ -15,7 +15,7 @@ const adminLinks = [
   { to: "/admin/teachers", label: "Teachers", icon: UsersRound },
   { to: "/admin/modules", label: "Training modules", icon: BookOpen },
   { to: "/admin/assignments", label: "Assignments", icon: ClipboardList },
-  { to: "/admin/progress", label: "Progress", icon: ClipboardList },
+  { to: "/admin/progress", label: "Progress", icon: LineChart },
 ];
 const teacherLinks = [
   { to: "/teacher/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -24,7 +24,9 @@ const teacherLinks = [
 
 export function AppShell({ role }: AppShellProps) {
   const { user, logout } = useAuth();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const isModulesPage = location.pathname === "/admin/modules";
 
   return (
     <div className="app-shell">
@@ -51,7 +53,7 @@ export function AppShell({ role }: AppShellProps) {
           <Button variant="ghost" className="mobile-menu-button" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </Button>
-          <div className="topbar-context"><span className="topbar-dot" />{roleNames[role]} workspace</div>
+          <div className="topbar-context">{isModulesPage ? "Training modules" : <><span className="topbar-dot" />{roleNames[role]} workspace</>}</div>
           <div className="topbar-profile"><span className="topbar-name">{user?.full_name}</span><span className="user-avatar user-avatar-small">{user?.full_name.split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase()}</span></div>
         </header>
         <main className="app-page-content"><Outlet /></main>
