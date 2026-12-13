@@ -9,6 +9,7 @@ from app.api.v1.assignments import router as assignments_router
 from app.api.v1.health import router as health_router
 from app.api.v1.modules import router as modules_router
 from app.api.v1.resources import router as resources_router
+from app.api.v1.h5p_content import router as h5p_content_router
 from app.api.v1.teacher_training import router as teacher_training_router
 from app.api.v1.teachers import router as teachers_router
 from app.core.config import settings
@@ -27,6 +28,7 @@ app.include_router(auth_router, prefix="/api/v1")
 app.include_router(teachers_router, prefix="/api/v1")
 app.include_router(modules_router, prefix="/api/v1")
 app.include_router(resources_router, prefix="/api/v1")
+app.include_router(h5p_content_router, prefix="/api/v1")
 app.include_router(assignments_router, prefix="/api/v1")
 app.include_router(teacher_training_router, prefix="/api/v1")
 app.include_router(admin_progress_router, prefix="/api/v1")

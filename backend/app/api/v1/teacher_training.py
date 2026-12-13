@@ -7,10 +7,11 @@ from sqlalchemy.orm import Session
 from app.api.dependencies import get_db, require_role
 from app.models import User, UserRole
 from app.schemas.completion import CompletionCreate
-from app.schemas.progress import QuizAttemptRead, QuizSubmit, TeacherAssignmentRead, TeacherProgressRead
+from app.schemas.progress import H5PActivityAttemptRead, H5PActivityResultCreate, QuizAttemptRead, QuizSubmit, TeacherAssignmentRead, TeacherProgressRead
 from app.services.completion_service import CompletionService
 from app.services.learning_service import LearningService
 from app.services.progress_service import ProgressService, teacher_assignment_read
+from app.services.h5p_service import H5PService
 
 router = APIRouter(prefix="/teacher", tags=["teacher training"])
 
@@ -60,6 +61,29 @@ def complete_lesson(
 ) -> TeacherAssignmentRead:
     assignment = LearningService(session).mark_lesson_complete(assignment_id, lesson_id, user.id)
     return teacher_assignment_read(assignment, datetime.now(timezone.utc))
+
+
+@router.post("/assignments/{assignment_id}/h5p-activities/{resource_id}/launch")
+def launch_h5p_activity(
+    assignment_id: UUID,
+    resource_id: UUID,
+    user: User = Depends(require_role(UserRole.TEACHER)),
+    session: Session = Depends(get_db),
+) -> dict[str, str]:
+    return H5PService(session).launch(assignment_id, resource_id, user)
+
+
+@router.post("/assignments/{assignment_id}/h5p-activities/{resource_id}/attempts", response_model=H5PActivityAttemptRead, status_code=201)
+def record_h5p_activity_completion(
+    assignment_id: UUID,
+    resource_id: UUID,
+    data: H5PActivityResultCreate,
+    user: User = Depends(require_role(UserRole.TEACHER)),
+    session: Session = Depends(get_db),
+) -> H5PActivityAttemptRead:
+    return H5PActivityAttemptRead.model_validate(
+        H5PService(session).record_completion(assignment_id, resource_id, user.id, data)
+    )
 
 
 @router.post("/assignments/{assignment_id}/quiz-attempts", response_model=QuizAttemptRead)

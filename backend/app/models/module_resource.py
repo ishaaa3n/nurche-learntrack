@@ -30,3 +30,4 @@ class ModuleResource(Base):
     position: Mapped[int] = mapped_column(Integer, nullable=False)
 
     lesson: Mapped["ModuleLesson"] = relationship(back_populates="resources")
+    h5p_attempts: Mapped[list["H5PActivityAttempt"]] = relationship(back_populates="resource", cascade="all, delete-orphan")

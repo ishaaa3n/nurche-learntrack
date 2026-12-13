@@ -11,6 +11,7 @@ from app.schemas.progress import (
     AdminProgressItemRead,
     AdminProgressRead,
     CompletionRecordRead,
+    H5PActivityAttemptRead,
     ModuleProgressRead,
     RecentActivityRead,
     TeacherAssignmentRead,
@@ -123,6 +124,17 @@ def teacher_assignment_read(assignment: ModuleAssignment, now: datetime) -> Teac
             if assignment.quiz_attempts
             else None
         ),
+        h5p_completed_resource_ids=list({item.resource_id for item in assignment.h5p_attempts if item.completed}),
+        h5p_activity_attempts=[
+            H5PActivityAttemptRead(
+                id=item.id,
+                resource_id=item.resource_id,
+                score_percentage=item.score_percentage,
+                passed=item.passed,
+                submitted_at=item.submitted_at,
+            )
+            for item in assignment.h5p_attempts
+        ],
     )
 
 
@@ -151,6 +163,16 @@ def admin_progress_item(assignment: ModuleAssignment, now: datetime) -> AdminPro
         total_lessons=len(assignment.module.lessons),
         latest_quiz_score=latest_attempt.score_percentage if latest_attempt else None,
         quiz_passed=latest_attempt.passed if latest_attempt else None,
+        completed_h5p_activities=len({item.resource_id for item in assignment.h5p_attempts if item.completed}),
+        total_h5p_activities=sum(
+            resource.resource_type == "H5P"
+            for lesson in assignment.module.lessons
+            for resource in lesson.resources
+        ),
+        latest_h5p_score=next(
+            (item.score_percentage for item in reversed(assignment.h5p_attempts) if item.score_percentage is not None),
+            None,
+        ),
     )
 
 

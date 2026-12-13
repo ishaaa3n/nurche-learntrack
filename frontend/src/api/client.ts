@@ -1,4 +1,4 @@
-import type { AdminAssignment, AdminDashboardData, AdminProgressItem, AuthToken, ModuleCreatePayload, ModuleRecord, ModuleResource, QuizAttempt, TeacherAssignment, TeacherProgressData, TeacherRecord, User } from "./types";
+import type { AdminAssignment, AdminDashboardData, AdminProgressItem, AuthToken, H5PActivityAttempt, H5PLaunch, ModuleCreatePayload, ModuleRecord, ModuleResource, ModuleUpdatePayload, QuizAttempt, TeacherAssignment, TeacherProgressData, TeacherRecord, User } from "./types";
 
 interface Page<T> { items: T[]; total: number; offset: number; limit: number }
 
@@ -12,6 +12,10 @@ export class ApiError extends Error {
     super(message);
     this.name = "ApiError";
   }
+}
+
+export function apiAssetUrl(path: string) {
+  return new URL(path, `${API_BASE_URL}/`).toString();
 }
 
 async function request<T>(path: string, options: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
@@ -72,9 +76,15 @@ export const api = {
   modules: (token: string, includeArchived = false) => request<Page<ModuleRecord>>(`/modules?limit=100${includeArchived ? "&include_archived=true" : ""}`, { token }),
   createModule: (token: string, data: ModuleCreatePayload) =>
     request<ModuleRecord>("/modules", { method: "POST", token, body: data }),
+  updateModule: (token: string, id: string, data: ModuleUpdatePayload) =>
+    request<ModuleRecord>(`/modules/${id}`, { method: "PATCH", token, body: data }),
+  archiveModule: (token: string, id: string) => request<void>(`/modules/${id}/archive`, { method: "POST", token }),
+  restoreModule: (token: string, id: string) => request<void>(`/modules/${id}/restore`, { method: "POST", token }),
   deleteModule: (token: string, id: string) => request<void>(`/modules/${id}`, { method: "DELETE", token }),
   uploadModuleResource: (token: string, moduleId: string, lessonId: string, data: FormData) =>
     request<ModuleResource>(`/modules/${moduleId}/lessons/${lessonId}/resources`, { method: "POST", token, body: data }),
+  uploadH5PActivity: (token: string, moduleId: string, lessonId: string, data: FormData) =>
+    request<ModuleResource>(`/modules/${moduleId}/lessons/${lessonId}/h5p-activities`, { method: "POST", token, body: data }),
   moduleResourceFile: (token: string, id: string) => requestBlob(`/resources/${id}/file`, token),
   assignments: (token: string) => request<Page<AdminAssignment>>("/assignments?limit=100", { token }),
   createAssignments: (token: string, data: { teacher_ids: string[]; module_ids: string[]; due_date: string }) =>
@@ -85,6 +95,8 @@ export const api = {
   teacherAssignment: (token: string, id: string) => request<TeacherAssignment>(`/teacher/my-assignments/${id}`, { token }),
   startAssignment: (token: string, id: string) => request<TeacherAssignment>(`/teacher/assignments/${id}/start`, { method: "POST", token }),
   completeLesson: (token: string, assignmentId: string, lessonId: string) => request<TeacherAssignment>(`/teacher/assignments/${assignmentId}/lessons/${lessonId}/complete`, { method: "POST", token }),
+  launchH5PActivity: (token: string, assignmentId: string, resourceId: string) => request<H5PLaunch>(`/teacher/assignments/${assignmentId}/h5p-activities/${resourceId}/launch`, { method: "POST", token }),
+  recordH5PActivityCompletion: (token: string, assignmentId: string, resourceId: string, result: { statement_id: string; score_percentage: number | null; passed: boolean | null }) => request<H5PActivityAttempt>(`/teacher/assignments/${assignmentId}/h5p-activities/${resourceId}/attempts`, { method: "POST", token, body: result }),
   submitQuiz: (token: string, id: string, answers: Array<{ question_id: string; selected_option: number }>) => request<QuizAttempt>(`/teacher/assignments/${id}/quiz-attempts`, { method: "POST", token, body: { answers } }),
   completeAssignment: (token: string, id: string, completion_notes: string) => request<TeacherAssignment>(`/teacher/assignments/${id}/complete`, { method: "POST", token, body: { completion_notes } }),
 };

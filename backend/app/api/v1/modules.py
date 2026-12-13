@@ -40,6 +40,22 @@ def upload_module_resource(
     )
 
 
+@router.post("/{module_id}/lessons/{lesson_id}/h5p-activities", response_model=ModuleResourceRead, status_code=201)
+def upload_h5p_activity(
+    module_id: UUID,
+    lesson_id: UUID,
+    file: UploadFile = File(...),
+    title: str | None = Form(default=None),
+    _: User = Depends(require_role(UserRole.ADMIN)),
+    session: Session = Depends(get_db),
+) -> ModuleResourceRead:
+    if file.filename is None:
+        raise InvalidInputError("Uploaded H5P package must have a filename")
+    from app.services.h5p_service import H5PService
+
+    return H5PService(session).upload(module_id, lesson_id, file.file, file.filename, title)
+
+
 @router.get("", response_model=ModuleListRead)
 def list_modules(
     offset: int = Query(default=0, ge=0),
@@ -80,6 +96,26 @@ def update_module(
     session: Session = Depends(get_db),
 ) -> ModuleRead:
     return ModuleService(session).update_module(module_id, data)
+
+
+@router.post("/{module_id}/archive", status_code=status.HTTP_204_NO_CONTENT)
+def archive_module(
+    module_id: UUID,
+    _: User = Depends(require_role(UserRole.ADMIN)),
+    session: Session = Depends(get_db),
+) -> Response:
+    ModuleService(session).archive_module(module_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/{module_id}/restore", status_code=status.HTTP_204_NO_CONTENT)
+def restore_module(
+    module_id: UUID,
+    _: User = Depends(require_role(UserRole.ADMIN)),
+    session: Session = Depends(get_db),
+) -> Response:
+    ModuleService(session).restore_module(module_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.delete("/{module_id}", status_code=status.HTTP_204_NO_CONTENT)

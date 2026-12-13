@@ -47,3 +47,6 @@ class ModuleAssignment(Base):
     quiz_attempts: Mapped[list["QuizAttempt"]] = relationship(
         back_populates="assignment", cascade="all, delete-orphan", order_by="QuizAttempt.submitted_at"
     )
+    h5p_attempts: Mapped[list["H5PActivityAttempt"]] = relationship(
+        back_populates="assignment", cascade="all, delete-orphan", order_by="H5PActivityAttempt.submitted_at"
+    )

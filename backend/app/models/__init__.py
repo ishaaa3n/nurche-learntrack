@@ -1,6 +1,7 @@
 from app.models.assignment_lesson_progress import AssignmentLessonProgress
 from app.models.completion_record import CompletionRecord
 from app.models.enums import AssignmentStatus, DifficultyLevel, UserRole
+from app.models.h5p_activity_attempt import H5PActivityAttempt
 from app.models.module_assignment import ModuleAssignment
 from app.models.module_lesson import ModuleLesson
 from app.models.module_question import ModuleQuestion
@@ -15,6 +16,7 @@ __all__ = [
     "AssignmentLessonProgress",
     "CompletionRecord",
     "DifficultyLevel",
+    "H5PActivityAttempt",
     "ModuleAssignment",
     "ModuleLesson",
     "ModuleQuestion",

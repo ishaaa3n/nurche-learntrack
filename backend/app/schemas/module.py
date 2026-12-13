@@ -10,7 +10,7 @@ from app.models import DifficultyLevel
 
 class ModuleResourceCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
-    resource_type: Literal["VIDEO", "PDF", "PRESENTATION", "LINK"]
+    resource_type: Literal["VIDEO", "PDF", "PRESENTATION", "LINK", "H5P"]
     url: HttpUrl
     transcript_url: HttpUrl | None = None
 
@@ -20,7 +20,7 @@ class ModuleResourceRead(BaseModel):
 
     id: UUID
     title: str
-    resource_type: Literal["VIDEO", "PDF", "PRESENTATION", "LINK"]
+    resource_type: Literal["VIDEO", "PDF", "PRESENTATION", "LINK", "H5P"]
     url: str | None
     transcript_url: str | None
     original_filename: str | None
@@ -60,6 +60,19 @@ class ModuleQuestionCreate(BaseModel):
         return self
 
 
+class ModuleResourceUpdate(ModuleResourceCreate):
+    id: UUID | None = None
+
+
+class ModuleLessonUpdate(ModuleLessonCreate):
+    id: UUID | None = None
+    resources: list[ModuleResourceUpdate] = Field(default_factory=list, max_length=10)
+
+
+class ModuleQuestionUpdate(ModuleQuestionCreate):
+    id: UUID | None = None
+
+
 class ModuleQuestionRead(ModuleQuestionCreate):
     model_config = ConfigDict(from_attributes=True)
 
@@ -90,6 +103,11 @@ class ModuleUpdate(BaseModel):
     category: str | None = Field(default=None, min_length=1, max_length=120)
     difficulty_level: DifficultyLevel | None = None
     estimated_duration: int | None = Field(default=None, gt=0)
+    lessons: list[ModuleLessonUpdate] | None = Field(default=None, max_length=30)
+    questions: list[ModuleQuestionUpdate] | None = Field(default=None, max_length=30)
+    passing_score: int | None = Field(default=None, ge=1, le=100)
+    practice_prompt: str | None = Field(default=None, max_length=5000)
+    reflection_prompt: str | None = Field(default=None, max_length=2000)
 
 
 class ModuleRead(BaseModel):

@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.models import AssignmentStatus, DifficultyLevel
 from app.schemas.module import ModuleResourceRead
@@ -61,6 +61,16 @@ class QuizAttemptSummaryRead(BaseModel):
     feedback: list[QuizQuestionFeedbackRead]
 
 
+class H5PActivityAttemptRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    resource_id: UUID
+    score_percentage: float | None
+    passed: bool | None
+    submitted_at: datetime
+
+
 class TeacherAssignmentRead(BaseModel):
     id: UUID
     module: TeacherModuleRead
@@ -73,6 +83,14 @@ class TeacherAssignmentRead(BaseModel):
     completion_records: list[CompletionRecordRead]
     completed_lesson_ids: list[UUID]
     latest_quiz_attempt: QuizAttemptSummaryRead | None
+    h5p_completed_resource_ids: list[UUID]
+    h5p_activity_attempts: list[H5PActivityAttemptRead]
+
+
+class H5PActivityResultCreate(BaseModel):
+    statement_id: str = Field(min_length=1, max_length=80)
+    score_percentage: float | None = Field(default=None, ge=0, le=100)
+    passed: bool | None = None
 
 
 class QuizAnswer(BaseModel):
@@ -137,6 +155,9 @@ class AdminProgressItemRead(BaseModel):
     total_lessons: int
     latest_quiz_score: int | None
     quiz_passed: bool | None
+    completed_h5p_activities: int
+    total_h5p_activities: int
+    latest_h5p_score: float | None
 
 
 class ModuleProgressRead(BaseModel):

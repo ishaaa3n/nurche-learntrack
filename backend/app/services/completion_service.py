@@ -49,11 +49,19 @@ class CompletionService:
         missing_lessons = [lesson for lesson in assignment.module.lessons if lesson.id not in completed_lessons]
         if missing_lessons:
             raise ConflictError("Complete every lesson before submitting the training notes")
+        required_h5p = {
+            resource.id
+            for lesson in assignment.module.lessons
+            for resource in lesson.resources
+            if resource.resource_type == "H5P"
+        }
+        completed_h5p = {attempt.resource_id for attempt in assignment.h5p_attempts if attempt.completed}
+        if required_h5p - completed_h5p:
+            raise ConflictError("Complete every interactive H5P activity before submitting the training notes")
         if assignment.module.questions and (
             not assignment.quiz_attempts or not assignment.quiz_attempts[-1].passed
         ):
             raise ConflictError("Pass the knowledge check before completing this training")
-
         assignment.status = AssignmentStatus.COMPLETED
         assignment.completed_at = datetime.now(timezone.utc)
         self.session.add(
